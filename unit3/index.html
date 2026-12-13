@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>必修一 Unit 3 Sports and Fitness · 专属学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Unit 3 · Sports and Fitness<small>人教版《英语》必修 第一册（2019 新课标）· 高一上学期</small></h1>
+      <div class="tagline">核心词汇 → 重点短语 → 重点句型 → 语法要点 → 课文精读 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-vocab"></section>
+  <section class="section" id="s-phrase"></section>
+  <section class="section" id="s-pattern"></section>
+  <section class="section" id="s-grammar"></section>
+  <section class="section" id="s-text"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+
+<div id="toast"></div>
+<footer>内容依据人教版《英语》必修 第一册（2019 年版）Unit 3 Sports and Fitness 整理 · 学习应用</footer>
+
+<script>
+/* ==================== DATA ==================== */
+const VOCAB = [{"w": "fitness", "ph": "/ˈfɪtnəs/", "pos": "n.", "cn": "健康；健壮；适合", "fm": "fit adj. 健康的；强健的"}, {"w": "soccer", "ph": "/ˈsɒkə(r)/", "pos": "n.", "cn": "足球；足球运动", "fm": "美语足球；英式常说 football"}, {"w": "stadium", "ph": "/ˈsteɪdiəm/", "pos": "n.", "cn": "体育场；运动场", "fm": "复数 stadiums 或 stadia"}, {"w": "boxing", "ph": "/ˈbɒksɪŋ/", "pos": "n.", "cn": "拳击（运动）", "fm": "box v. 拳击；boxer n. 拳击手"}, {"w": "badminton", "ph": "/ˈbædmɪntən/", "pos": "n.", "cn": "羽毛球运动", "fm": "play badminton 打羽毛球"}, {"w": "marathon", "ph": "/ˈmærəθən/", "pos": "n.", "cn": "马拉松赛跑", "fm": "run a marathon 跑马拉松"}, {"w": "event", "ph": "/ɪˈvent/", "pos": "n.", "cn": "比赛项目；大事；公开活动", "fm": "sports event 体育赛事"}, {"w": "come along", "ph": "", "pos": "短语", "cn": "跟随；到达；进步；赶快", "fm": "Can you come along and join us?"}, {"w": "ski", "ph": "/skiː/", "pos": "adj./vi.", "cn": "滑雪的；滑雪", "fm": "ski race 滑雪比赛；skier n. 滑雪者"}, {"w": "host", "ph": "/həʊst/", "pos": "vt./n.", "cn": "主办；主持；主人；东道主", "fm": "host the Youth Ski Race 主办青少年滑雪赛"}, {"w": "track", "ph": "/træk/", "pos": "n./vt.", "cn": "跑道；足迹；铁路轨道；追踪", "fm": "track and field 田径"}, {"w": "gym", "ph": "/dʒɪm/", "pos": "n.", "cn": "健身房；体育馆", "fm": "gymnastics n. 体操训练"}, {"w": "work out", "ph": "", "pos": "短语", "cn": "锻炼；计算出；解决", "fm": "work out at a gym 在健身房锻炼"}, {"w": "sweat", "ph": "/swet/", "pos": "vt./vi./n.", "cn": "使出汗；出汗；汗水", "fm": "Sweat your way to good health!"}, {"w": "make it", "ph": "", "pos": "短语", "cn": "获得成功；准时到达", "fm": "You can make it! 你能做到！"}, {"w": "legend", "ph": "/ˈledʒənd/", "pos": "n.", "cn": "传奇故事（或人物）；传说", "fm": "living legend 活着的传奇"}, {"w": "athlete", "ph": "/ˈæθliːt/", "pos": "n.", "cn": "运动员；运动健儿", "fm": "athletic adj. 运动的；健壮的"}, {"w": "master", "ph": "/ˈmɑːstə(r)/", "pos": "n./vt.", "cn": "高手；主人；精通；掌握", "fm": "a master in one's sport 某项运动的顶尖高手"}, {"w": "set an example", "ph": "", "pos": "短语", "cn": "树立榜样", "fm": "set a good example for others 为他人树立好榜样"}, {"w": "honour", "ph": "/ˈɒnə(r)/", "pos": "n./vt.", "cn": "荣誉；尊敬；荣幸", "fm": "美语拼写 honor；in honour of 为纪念"}, {"w": "glory", "ph": "/ˈɡlɔːri/", "pos": "n.", "cn": "荣誉；光荣；赞美", "fm": "glorious adj. 光荣的；辉煌的"}, {"w": "medal", "ph": "/ˈmedl/", "pos": "n.", "cn": "奖章；勋章", "fm": "win a medal 获奖牌"}, {"w": "championship", "ph": "/ˈtʃæmpiənʃɪp/", "pos": "n.", "cn": "锦标赛；冠军赛；冠军称号", "fm": "champion n. 冠军"}, {"w": "determination", "ph": "/dɪˌtɜːmɪˈneɪʃn/", "pos": "n.", "cn": "决心；决定", "fm": "determine v. 决定；determined adj. 坚定的"}, {"w": "fall apart", "ph": "", "pos": "短语", "cn": "破裂；破碎；崩溃", "fm": "The team was falling apart. 球队快要散了。"}, {"w": "injure", "ph": "/ˈɪndʒə(r)/", "pos": "vt.", "cn": "使受伤；损害", "fm": "injured adj. 受伤的；injury n. 伤害"}, {"w": "captain", "ph": "/ˈkæptɪn/", "pos": "n.", "cn": "（运动队）队长；船长；机长", "fm": "the team captain 队长"}, {"w": "lose heart", "ph": "", "pos": "短语", "cn": "丧失信心；泄气", "fm": "Lang Ping did not lose heart. 郎平没有灰心。"}, {"w": "graceful", "ph": "/ˈɡreɪsfl/", "pos": "adj.", "cn": "优美的；优雅的", "fm": "grace n. 优雅；gracefully adv."}, {"w": "strength", "ph": "/streŋθ/", "pos": "n.", "cn": "力量；体力", "fm": "strong adj. 强壮的；strengthen v. 加强"}, {"w": "failure", "ph": "/ˈfeɪljə(r)/", "pos": "n.", "cn": "失败；失败的人（或事物）", "fm": "fail v. 失败；succeed 反义"}, {"w": "give up", "ph": "", "pos": "短语", "cn": "放弃；投降", "fm": "never give up 永不放弃"}, {"w": "compete", "ph": "/kəmˈpiːt/", "pos": "vi.", "cn": "竞争；对抗", "fm": "competition n. 比赛；competitor n. 参赛者"}, {"w": "make sense", "ph": "", "pos": "短语", "cn": "有道理；合乎情理；表述清楚", "fm": "That doesn't make any sense! 那毫无道理！"}, {"w": "pretend", "ph": "/prɪˈtend/", "pos": "vi./vt.", "cn": "假装；装扮", "fm": "pretend to do sth 假装做某事"}, {"w": "even if/though", "ph": "", "pos": "短语", "cn": "即使；虽然", "fm": "even if it helps his team 即使对球队有利"}, {"w": "million", "ph": "/ˈmɪljən/", "pos": "num.", "cn": "一百万", "fm": "millions of 数百万的"}, {"w": "cheat", "ph": "/tʃiːt/", "pos": "vi./vt./n.", "cn": "作弊；欺骗；骗子", "fm": "cheat in an exam 考试作弊"}, {"w": "audience", "ph": "/ˈɔːdiəns/", "pos": "n.", "cn": "观众；听众", "fm": "The audience wants fair play. 观众想要公平竞赛。"}, {"w": "positive", "ph": "/ˈpɒzətɪv/", "pos": "adj.", "cn": "积极的；正面的；乐观的", "fm": "be positive about 对……持积极态度"}, {"w": "slim", "ph": "/slɪm/", "pos": "adj.", "cn": "苗条的；单薄的", "fm": "slim girls 苗条的女孩"}, {"w": "diet", "ph": "/ˈdaɪət/", "pos": "n./vi.", "cn": "规定饮食；日常饮食；节食", "fm": "go on a diet 节食"}, {"w": "make a difference", "ph": "", "pos": "短语", "cn": "有作用或影响", "fm": "make such a difference 产生如此大的影响"}, {"w": "rather than", "ph": "", "pos": "短语", "cn": "而不是", "fm": "thinking about fitness rather than weight"}, {"w": "push-up", "ph": "/ˈpʊʃʌp/", "pos": "n.", "cn": "俯卧撑", "fm": "do 30 push-ups 做30个俯卧撑"}, {"w": "cut … out", "ph": "", "pos": "短语", "cn": "停止做（或使用、食用）；剪下", "fm": "cutting out the foods I enjoyed"}, {"w": "now and then", "ph": "", "pos": "短语", "cn": "有时；偶尔", "fm": "have a burger now and then 偶尔吃个汉堡"}, {"w": "compare … with/to …", "ph": "", "pos": "短语", "cn": "与……比较", "fm": "stopped comparing myself with actresses"}, {"w": "jog", "ph": "/dʒɒɡ/", "pos": "vi./n.", "cn": "慢跑", "fm": "jogging n. 慢跑；go jogging 去慢跑"}, {"w": "stress", "ph": "/stres/", "pos": "n./vt.", "cn": "压力；紧张；重音；强调", "fm": "be under stress 处于压力之下"}, {"w": "error", "ph": "/ˈerə(r)/", "pos": "n.", "cn": "错误；差错", "fm": "grammar error 语法错误"}];
+const PHRASES = [{"en": "come along", "cn": "跟随；到达；进步；赶快", "note": "Can you come along and join us? 你能一起来吗？"}, {"en": "work out", "cn": "锻炼；计算出；解决", "note": "work out at a gym 在健身房锻炼"}, {"en": "make it", "cn": "获得成功；准时到达", "note": "You can make it! 你能成功！"}, {"en": "set an example", "cn": "树立榜样", "note": "set a good example for others 为他人树立好榜样"}, {"en": "fall apart", "cn": "破裂；破碎；崩溃", "note": "The team was falling apart. 球队濒临解散。"}, {"en": "lose heart", "cn": "丧失信心；泄气", "note": "反义：keep heart 别灰心"}, {"en": "give up", "cn": "放弃；投降", "note": "never give up 永不放弃"}, {"en": "make sense", "cn": "有道理；合乎情理", "note": "That doesn't make any sense!"}, {"en": "pretend to do sth", "cn": "假装做某事", "note": "pretend to fall down 假装摔倒"}, {"en": "even if / even though", "cn": "即使；虽然", "note": "引导让步状语从句"}, {"en": "make a difference", "cn": "有作用或影响", "note": "make such a difference 产生如此大影响"}, {"en": "rather than", "cn": "而不是", "note": "fitness rather than weight 健身而非体重"}, {"en": "cut … out", "cn": "停止做（食用）；剪下", "note": "cutting out the foods I enjoyed"}, {"en": "now and then", "cn": "有时；偶尔", "note": "have a burger now and then 偶尔吃汉堡"}, {"en": "compare … with/to", "cn": "与……比较", "note": "comparing myself with actresses"}, {"en": "track and field", "cn": "田径", "note": "a track-and-field lover 田径爱好者"}, {"en": "be positive about", "cn": "对……持积极态度", "note": "by being positive about myself"}, {"en": "be under stress", "cn": "处于压力之下", "note": "stress n. 压力；紧张"}];
+const PATTERNS = [{"en": "As a player, Lang Ping brought honour and glory to her country. As a coach, she led the China women's volleyball team to medals at world championships and the Olympics.", "cn": "作为运动员，郎平为祖国带来荣誉和光荣。作为教练，她带领中国女排在世界锦标赛和奥运会上夺得奖牌。", "pt": "As a … 作为……；lead sb to sth 带领某人获得某物"}, {"en": "The team that Lang Ping had built was falling apart.", "cn": "郎平建立的球队当时正濒临解散。", "pt": "that 引导限制性定语从句；过去完成时 had built"}, {"en": "Losing two important players was a big challenge, but Lang Ping did not lose heart.", "cn": "失去两名重要队员是一个巨大的挑战，但郎平没有灰心。", "pt": "动名词短语 Losing … 作主语"}, {"en": "When Michael Jordan's feet left the ground, time seemed to stand still.", "cn": "当迈克尔·乔丹的双脚离地时，时间仿佛静止了。", "pt": "when 引导时间状语从句；seem to do 似乎……"}, {"en": "Jordan says that the secret to his success is learning from his failures.", "cn": "乔丹说，他成功的秘诀是从失败中学习。", "pt": "that 引导宾语从句；the secret to … ……的秘诀（to 是介词）"}, {"en": "\"I can accept failure; everyone fails at something. But I can't accept not trying.\"", "cn": "“我能接受失败，每个人都会在某事上失败。但我不能接受不去尝试。”", "pt": "accept not doing 接受不做某事；动名词否定式"}, {"en": "The Boys and Girls Club which he started in Chicago has been helping young people since 1996.", "cn": "他在芝加哥创办的“男孩女孩俱乐部”自1996年以来一直在帮助年轻人。", "pt": "which 引导定语从句；现在完成进行时 has been helping"}, {"en": "I always wanted to look like the slim girls on TV even though I knew that it was impossible.", "cn": "我总想看起来像电视上的苗条女孩，尽管我知道那不可能。", "pt": "even though 引导让步状语从句"}, {"en": "Once I started thinking about fitness rather than weight, things began to change.", "cn": "一旦我开始考虑健康而不是体重，情况就开始改变。", "pt": "once 引导时间状语从句；rather than 而不是"}, {"en": "By being positive about myself and my body, I became both happier and healthier.", "cn": "通过对自己和身体保持积极态度，我变得更快乐也更健康。", "pt": "by doing 通过做某事（方式状语）；both … and …"}];
+const GRAMMAR = [{"t": "一、反意疑问句的基本结构", "d": "反意疑问句由两部分组成：<b>前陈述 + 后疑问</b>。核心原则：<b>前肯后否，前否后肯</b>；两部分在人称、时态和助动词上保持一致。", "ex": [["前肯后否", "It's a beautiful day, <b>isn't it</b>? 今天天气很好，不是吗？"], ["前否后肯", "It's not a real sport, <b>is it</b>? 这不是真正的运动，是吗？"], ["含情态动词", "You come here often, <b>don't you</b>? 你常来这里，是吗？"], ["含完成时", "You've lost some weight, <b>haven't you</b>? 你瘦了些，是吗？"]], "tip": "陈述部分含 never、hardly、little、few 等否定词时，视为否定，疑问部分用肯定式。"}, {"t": "二、反意疑问句的回答", "d": "回答依据<b>客观事实</b>，与汉语习惯不同：事实是肯定的就用 Yes，事实是否定的就用 No，与问句形式无关。", "ex": [["例句", "It's not going to rain, is it? — <b>Yes, it is.</b>（要下雨） / <b>No, it isn't.</b>（不会下雨）"], ["例句", "You aren't a student, are you? — <b>Yes, I am.</b>（我是学生） / <b>No, I'm not.</b>（我不是）"], ["祈使句", "Open the door, <b>will you</b>? / Let's go, <b>shall we</b>?"], ["主语为 everyone", "Everyone is here, <b>aren't they</b>?"]], "tip": "记忆口诀：回答看事实——是就是 Yes，不是就是 No，不要被中文“是/不是”带偏。"}, {"t": "三、反意疑问句的功能", "d": "在口语中，反意疑问句不只是提问，还常用于<b>寻求认同、确认信息、缓和语气、开启话题</b>。", "ex": [["寻求认同", "Wonderful gym, isn't it? 这健身房很棒，对吧？"], ["确认信息", "It's Sports Day next Thursday, isn't it? 下周四是运动会，对吧？"], ["缓和语气", "It's up to you, isn't it? 由你决定，好吗？"], ["开启话题", "That sounds interesting, doesn't it? 那听起来很有趣，不是吗？"]], "tip": "朗读时，表示确信、寻求认同时用降调；表示不确定、真正提问时用升调。"}];
+const TEXTP = [{"en": "As a player, Lang Ping brought honour and glory to her country. As a coach, she led the China women's volleyball team to medals at world championships and the Olympics. As a person, Lang Ping is loved by fans at home and abroad.", "cn": "作为运动员，郎平为祖国带来了荣誉和光荣。作为教练，她带领中国女排在世界锦标赛和奥运会上夺得奖牌。作为个人，郎平深受国内外球迷的喜爱。"}, {"en": "When the Chinese team was preparing for the 2015 World Cup, her determination was tested. The team that Lang Ping had built was falling apart. One of the best players had been injured, and the team captain had to leave because of heart problems.", "cn": "当中国队备战2015年世界杯时，她的决心受到了考验。郎平建立的球队当时正濒临解散。一名最优秀的队员受伤了，队长也因心脏问题不得不离队。"}, {"en": "Losing two important players was a big challenge, but Lang Ping did not lose heart. She knew that her young players could win if they worked together as a team. Two weeks later, they were world champions! Then in 2016, Lang Ping led her volleyball team to Olympic gold in Brazil.", "cn": "失去两名重要队员是一个巨大的挑战，但郎平没有灰心。她知道，如果年轻队员们团结一致，就能够获胜。两周后，她们成了世界冠军！2016年，郎平带领她的球队在巴西夺得奥运金牌。"}, {"en": "When Michael Jordan's feet left the ground, time seemed to stand still. The player who became known as \"Air Jordan\" changed basketball with his graceful moves and jumps. Jordan's skills were impressive, but the mental strength that he showed made him unique.", "cn": "当迈克尔·乔丹双脚离地时，时间仿佛静止。这位被誉为“飞人乔丹”的球员以优美的动作和弹跳改变了篮球运动。乔丹的技术令人印象深刻，但他展现出的精神力量使他独一无二。"}, {"en": "Jordan says that the secret to his success is learning from his failures. \"I can accept failure; everyone fails at something. But I can't accept not trying.\" Losing games taught him to practise harder and never give up.", "cn": "乔丹说，他成功的秘诀是从失败中学习。“我能接受失败，每个人都会在某事上失败。但我不能接受不去尝试。”输掉比赛让他更加刻苦训练，永不放弃。"}, {"en": "I always wanted to look like the slim girls on TV even though I knew that it was impossible. I worried about my weight and tried every new diet I read about online.", "cn": "我总想看起来像电视上的苗条女孩，尽管我知道那不可能。我担心自己的体重，尝试了网上读到的每一种新节食法。"}, {"en": "Then I read an article that said instead of asking \"Am I fat?\" I should be asking \"Am I fit?\" Once I started thinking about fitness rather than weight, things began to change.", "cn": "后来我读到一篇文章，说我不该问“我胖吗？”，而应该问“我健康吗？”一旦我开始考虑健康而不是体重，情况就开始改变了。"}, {"en": "Rather than cutting out the foods I enjoyed, I added healthy foods to my meals. I could still have a burger now and then, but I would add a salad or an apple. By being positive about myself and my body, I became both happier and healthier.", "cn": "我没有戒掉喜欢的食物，而是在膳食中加入健康食品。我仍然可以偶尔吃个汉堡，但会加一份沙拉或一个苹果。通过对自己和身体保持积极态度，我变得更快乐也更健康。"}];
+const ADVICE = "GOING POSITIVE\n\nI always wanted to look like the slim girls on TV even though I knew that it was impossible. I worried about my weight and tried every new diet I read about online. I tried no-fat, low-fat, 5:2, only bananas, no bananas—I almost went bananas, too.\n\nThen I read an article that said instead of asking \"Am I fat?\" I should be asking \"Am I fit?\" I had no idea a letter could make such a difference! Once I started thinking about fitness rather than weight, things began to change. Instead of saying \"I want to lose three kilos\", I would say \"I want to run two kilometres in eight minutes\" or \"I want to be able to do 30 push-ups\".\n\nRather than cutting out the foods I enjoyed, I added healthy foods to my meals. I could still have a burger now and then, but I would add a salad or an apple.\n\nFinally, I stopped comparing myself with actresses and models and looking for things that were wrong with my face or body. Instead, I made a list of the things I liked about myself. By being positive about myself and my body, I became both happier and healthier.";
+const EASYMIST = ["反意疑问句前肯后否、前否后肯：It's fine, isn't it? / It isn't fine, is it?", "反意疑问句回答看事实：事实肯定用 Yes，事实否定用 No，不受问句形式影响", "lose heart 灰心（中间无冠词）；lose one's heart to 爱上某人，两者不同", "rather than 而不是（连接并列成分）；instead of 后接名词/动名词", "be positive about 对……持积极态度，介词用 about", "make a difference 有影响；make sense 有道理，二者不可混用", "fitness n. 健康 ← fit adj. 健康的；不要写成 fitnesses", "injure v. 使受伤 → injured adj. 受伤的 → injury n. 伤害，词性要分清", "the secret to success 中 to 是介词，后接名词或动名词", "stop doing 停止正在做的事；stop to do 停下来去做另一件事"];
+const QUIZ = [{"id": 1, "mod": "核心词汇", "type": "choice", "q": "“fitness”的意思是？", "opts": ["健康；健壮", "适合；合适", "健身器材", "脂肪"], "ans": "健康；健壮"}, {"id": 2, "mod": "核心词汇", "type": "choice", "q": "“legend”的意思是？", "opts": ["传说；传奇人物", "法律", "传说中的动物", "传奇色彩"], "ans": "传说；传奇人物"}, {"id": 3, "mod": "核心词汇", "type": "fill", "q": "athlete（运动员）的形容词形式是？（只填单词）", "ans": "athletic", "accept": ["athletic"]}, {"id": 4, "mod": "核心词汇", "type": "fill", "q": "determine（决定）的名词“决心”形式是？（只填单词）", "ans": "determination", "accept": ["determination"]}, {"id": 5, "mod": "核心词汇", "type": "fill", "q": "injure（使受伤）的名词形式是？（只填单词）", "ans": "injury", "accept": ["injury"]}, {"id": 6, "mod": "核心词汇", "type": "choice", "q": "“compete”的意思是？", "opts": ["竞争；对抗", "完成", "比较", "抱怨"], "ans": "竞争；对抗"}, {"id": 7, "mod": "核心词汇", "type": "fill", "q": "fail（失败）的名词形式是？（只填单词）", "ans": "failure", "accept": ["failure"]}, {"id": 8, "mod": "核心词汇", "type": "choice", "q": "“graceful”的意思是？", "opts": ["优美的；优雅的", "感激的", "伟大的", "迅速的"], "ans": "优美的；优雅的"}, {"id": 9, "mod": "重点短语", "type": "choice", "q": "“树立榜样”对应的短语是？", "opts": ["set an example", "make an example", "take an example", "give an example"], "ans": "set an example"}, {"id": 10, "mod": "重点短语", "type": "choice", "q": "“丧失信心；泄气”对应的短语是？", "opts": ["lose heart", "lose one's way", "lose temper", "lose hope"], "ans": "lose heart"}, {"id": 11, "mod": "重点短语", "type": "choice", "q": "“work out”在“work out at a gym”中的意思是？", "opts": ["锻炼", "解决", "计算出", "制定"], "ans": "锻炼"}, {"id": 12, "mod": "重点短语", "type": "choice", "q": "“而不是”对应的短语是？", "opts": ["rather than", "other than", "more than", "instead"], "ans": "rather than"}, {"id": 13, "mod": "重点短语", "type": "choice", "q": "“make a difference”的意思是？", "opts": ["有作用或影响", "有所不同之处", "制造差异", "做出决定"], "ans": "有作用或影响"}, {"id": 14, "mod": "重点句型", "type": "choice", "q": "The team ___ Lang Ping had built was falling apart.", "opts": ["who", "that", "whom", "what"], "ans": "that"}, {"id": 15, "mod": "重点句型", "type": "choice", "q": "“Jordan says that the secret to his success is learning from his failures.” 中 to 的词性是？", "opts": ["介词", "不定式符号", "连词", "副词"], "ans": "介词"}, {"id": 16, "mod": "重点句型", "type": "choice", "q": "“By being positive about myself, I became happier.” 中 by doing 表示？", "opts": ["方式、手段", "原因", "目的", "结果"], "ans": "方式、手段"}, {"id": 17, "mod": "重点句型", "type": "fill", "q": "Once I started ___ about fitness rather than weight, things began to change. 用 think 的适当形式（只填一个词）", "ans": "thinking", "accept": ["thinking"]}, {"id": 18, "mod": "语法要点", "type": "choice", "q": "反意疑问句遵循的基本原则是？", "opts": ["前肯后否，前否后肯", "前后都肯定", "前后都否定", "只看主语"], "ans": "前肯后否，前否后肯"}, {"id": 19, "mod": "语法要点", "type": "choice", "q": "“It's a beautiful day, ___?” 应填？", "opts": ["isn't it", "is it", "doesn't it", "wasn't it"], "ans": "isn't it"}, {"id": 20, "mod": "语法要点", "type": "choice", "q": "“It's not a real sport, is it? — 是的，它是。” 英语回答应为？", "opts": ["Yes, it is.", "No, it isn't.", "Yes, it isn't.", "No, it is."], "ans": "Yes, it is."}, {"id": 21, "mod": "语法要点", "type": "judge", "q": "反意疑问句的回答要根据问句的形式决定，而不是客观事实。", "ans": "错", "opts": ["对", "错"]}, {"id": 22, "mod": "语法要点", "type": "choice", "q": "“Let's go, ___?” 应填？", "opts": ["shall we", "will you", "don't we", "aren't we"], "ans": "shall we"}, {"id": 23, "mod": "课文理解", "type": "choice", "q": "郎平在2015年世界杯前遇到的困难是？", "opts": ["队员受伤、队长离队", "缺乏资金", "教练离职", "场地损坏"], "ans": "队员受伤、队长离队"}, {"id": 24, "mod": "课文理解", "type": "choice", "q": "乔丹成功的秘诀是什么？", "opts": ["天赋异禀", "从失败中学习", "严格的教练", "先进的训练设备"], "ans": "从失败中学习"}, {"id": 25, "mod": "课文理解", "type": "choice", "q": "“I almost went bananas” 在文中意味着？", "opts": ["我几乎买了香蕉", "我几乎疯狂了", "我很喜欢香蕉", "我几乎节食成功"], "ans": "我几乎疯狂了"}, {"id": 26, "mod": "课文理解", "type": "choice", "q": "Kayla 发生转变的原因是什么？", "opts": ["读到一篇文章，开始关注健康而非体重", "看了电视上的模特", "医生要求她减肥", "朋友送她健身器材"], "ans": "读到一篇文章，开始关注健康而非体重"}, {"id": 27, "mod": "易错辨析", "type": "judge", "q": "lose heart 意为“灰心”，中间不能加冠词。", "ans": "对", "opts": ["对", "错"]}, {"id": 28, "mod": "易错辨析", "type": "judge", "q": "rather than 后面只能接动词原形。", "ans": "错", "opts": ["对", "错"]}, {"id": 29, "mod": "易错辨析", "type": "judge", "q": "反意疑问句前句含 never 时，后句疑问部分用肯定式。", "ans": "对", "opts": ["对", "错"]}, {"id": 30, "mod": "易错辨析", "type": "judge", "q": "“the secret to success” 中的 to 是不定式符号。", "ans": "错", "opts": ["对", "错"]}];
+const OVERVIEW_LEAD = "Unit 3 Sports and Fitness（运动与健身）——围绕“体育”展开：读中外著名运动员、听体育赛事与体育精神、写健康健身、了解世界运动。";
+const QUOTE = "All sports for all people.";
+const QUOTE_BY = "Pierre de Coubertin";
+const QUOTE_CN = "让所有人参与所有运动。——皮埃尔·德·顾拜旦";
+const GOALS = ["阅读关于中外著名运动员的文章（Living Legends）", "听、谈体育赛事与体育精神（sportsmanship）", "写关于健康与健身的文章（wellness book）", "了解世界各地的体育运动（sports and games around the world）"];
+const TEXT_TITLE = "LIVING LEGENDS · GOING POSITIVE";
+const TEXT_LEAD = "《活着的传奇》介绍郎平与迈克尔·乔丹；《积极向上》是一篇健康与健身类博客。点击“看译文”展开逐段中文对照。";
+const WRITING_TITLE = "A Page in a Wellness Book";
+const WRITING_LEAD = "写给班级健康手册的文章：先读范文，再看“过去—现在”对比结构模板。重点用表示异同的表达。";
+const WRITING_TABLE_TITLE = "健康类文章“过去 vs 现在”结构模板";
+const WTABLE = [["结构", "写作要点", "常用表达"], ["开头", "总体陈述话题与自己的处境", "I always wanted to … / I worried about …"], ["过去", "说明过去的做法与问题", "I used to … / I tried every new diet …"], ["转折", "说明改变的原因", "Then I read an article that … / Once I started …"], ["现在", "描述改变及结果", "Instead of … I … / Rather than … I …"], ["结尾", "变化如何改善了生活", "By being positive about …, I became both … and …"]];
+const WORDFAM = [["fit 健康的", "fitness n. 健康；健壮", "physical fitness 身体健康"], ["athlete 运动员", "athletic adj. 运动的；athletics n. 田径", "a famous athlete 著名运动员"], ["determine 决定", "determination n. 决心；determined adj. 坚定的", "with great determination 以极大的决心"], ["injure 使受伤", "injured adj. 受伤的；injury n. 伤害", "be badly injured 严重受伤"], ["strength 力量", "strong adj. 强壮的；strengthen v. 加强", "mental strength 精神力量"], ["fail 失败", "failure n. 失败；失败的人", "learn from failures 从失败中学习"], ["compete 竞争", "competition n. 比赛；competitor n. 参赛者", "compete with/against 与……竞争"], ["grace 优雅", "graceful adj. 优美的；gracefully adv.", "graceful moves 优美的动作"], ["positive 积极的", "positively adv. 积极地", "be positive about oneself 对自己持积极态度"], ["legend 传奇", "legendary adj. 传奇般的", "living legend 活着的传奇"]];
+const PHRASE_TIP = "高频陷阱：<span class='hl'>rather than</span>（而不是）连接并列成分；<span class='hl'>instead of</span> 后接名词/动名词；lose heart 中间不加冠词，意为“灰心”。";
+const GRAMMAR_LEAD = "本单元语法重点是<b>反意疑问句（tag questions）</b>——附在陈述句之后、对陈述句所述事实进行反问的简短问句，由“助动词/情态动词/be动词 + 代词”构成。";
+/* ==================== STATE ==================== */
+const KEY="g1u3_app_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"单元概览"},{id:"vocab",name:"核心词汇"},{id:"phrase",name:"重点短语"},
+  {id:"pattern",name:"重点句型"},{id:"grammar",name:"语法要点"},{id:"text",name:"课文精读"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,VOCAB.length)*0.3)/(total*0.7+VOCAB.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>本单元学什么</h2>
+    <p class="lead">${OVERVIEW_LEAD}</p>
+    <div class="quote">“${QUOTE}” — ${QUOTE_BY}<br>${QUOTE_CN}</div>
+    <h3>学习目标（In this unit, you will…）</h3>
+    <div class="grid2">
+      ${GOALS.map((g,i)=>`<div class="goal"><div class="n">GOAL 0${i+1}</div><p>${g}</p></div>`).join("")}
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>使用说明</h2>
+    <p class="lead">按左侧顺序学，最后做练习闯关。做错的题会自动进入“错题本”，重做正确后即可移出。进度自动保存在本机。</p>
+    <p class="muted">词汇卡片点击可翻面看释义；课文段落点击“看译文”可展开中文对照；“打印/导出”可生成纸质版。</p>
+  </div>`;
+}
+function renderVocab(){
+  const cards=VOCAB.map((v,i)=>`
+    <div class="vcard ${state.flipped[i]?'flip':''}" onclick="flipCard(${i})">
+      <div class="vinner">
+        <div class="vface vfront"><div class="w en">${v.w}</div><div class="ph en">${v.ph||'&nbsp;'}</div><div class="hint">点击翻面看释义 ↻</div></div>
+        <div class="vface vback"><div class="pos">${v.pos}</div><div class="cn">${v.cn}</div><div class="fm">${v.fm||'&nbsp;'}</div></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("s-vocab").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>核心词汇（${VOCAB.length} 个）</h2>
+    <p class="lead">点击卡片翻面记忆：正面单词 + 音标，背面词性 + 释义 + 词族搭配。内容严格来自教材词汇表与单元注释。</p>
+    <div class="vgrid">${cards}</div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>高频词族（构词记忆）</h2>
+    <table><thead><tr><th>动词 / 基础词</th><th>派生词</th><th>核心搭配</th></tr></thead><tbody>
+      ${WORDFAM.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+    </tbody></table>
+  </div>`;
+}
+function flipCard(i){
+  state.flipped[i]=!state.flipped[i];save();
+  const el=document.querySelectorAll(".vcard")[i];if(el)el.classList.toggle("flip",state.flipped[i]);
+}
+function renderPhrase(){
+  document.getElementById("s-phrase").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点短语（${PHRASES.length} 个）</h2>
+    <p class="lead">短语是完形、语法填空和写作的高频考点，注意介词搭配。</p>
+    <table><thead><tr><th style="width:32%">短语</th><th style="width:26%">释义</th><th>搭配要点 / 教材例句</th></tr></thead><tbody>
+    ${PHRASES.map(p=>`<tr><td class="en"><b>${p.en}</b></td><td>${p.cn}</td><td class="muted">${p.note}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">${PHRASE_TIP}</div>
+  </div>`;
+}
+function renderPattern(){
+  document.getElementById("s-pattern").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点句型（${PATTERNS.length} 句）</h2>
+    <p class="lead">全部选自教材课文与单元注释，建议背诵加粗句型，写作可直接迁移。</p>
+    ${PATTERNS.map(p=>`<div class="pattern"><div class="sen en">${p.en}</div><div class="cn">${p.cn}</div><div class="pt">${p.pt}</div></div>`).join("")}
+  </div>`;
+}
+function renderGrammar(){
+  document.getElementById("s-grammar").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>语法要点</h2>
+    <p class="lead">${GRAMMAR_LEAD}</p>
+    ${GRAMMAR.map(g=>`
+      <div class="gram"><div class="t">${g.t}</div><div class="d">${g.d}</div>
+      <table><thead><tr><th style="width:22%">类型</th><th style="width:33%">说明</th><th>例子</th></tr></thead><tbody>
+      ${g.ex.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td class="en">${e[2]}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="tipbar">${g.tip}</div></div>`).join("")}
+  </div>`;
+}
+function renderText(){
+  document.getElementById("s-text").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>课文精读 · ${TEXT_TITLE}</h2>
+    <p class="lead">${TEXT_LEAD}</p>
+    ${TEXTP.map((p,i)=>`<div class="para"><div class="en"><span class="idx">${i+1}</span>${p.en}</div><div class="cn hide">${p.cn}</div><button class="showcn" onclick="toggleCn(this)">看译文</button></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>写作范文 · ${WRITING_TITLE}</h2>
+    <p class="lead">${WRITING_LEAD}</p>
+    <div class="letter en">${ADVICE.replace(/\n/g,"<br>")}</div>
+    <h3>${WRITING_TABLE_TITLE}</h3>
+    <table><thead><tr>${WTABLE[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>
+    ${WTABLE.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>
+    <h3>考前必看 · 易错点清单</h3>
+    ${EASYMIST.map((m,i)=>`<div style="font-size:14px;padding:4px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+function toggleCn(btn){
+  const cn=btn.previousElementSibling;cn.classList.toggle("hide");
+  btn.textContent=cn.classList.contains("hide")?"看译文":"收起译文";
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderVocab();renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderVocab();renderPhrase();renderPattern();renderGrammar();renderText();renderQuiz();
+refreshBadge();refreshRing();
+</script>
+</body>
+</html>
