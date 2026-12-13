@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>必修一 Unit 2 Travelling Around · 专属学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Unit 2 · Travelling Around<small>人教版《英语》必修 第一册（2019 新课标）· 高一上学期</small></h1>
+      <div class="tagline">核心词汇 → 重点短语 → 重点句型 → 语法要点 → 课文精读 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-vocab"></section>
+  <section class="section" id="s-phrase"></section>
+  <section class="section" id="s-pattern"></section>
+  <section class="section" id="s-grammar"></section>
+  <section class="section" id="s-text"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+
+<div id="toast"></div>
+<footer>内容依据人教版《英语》必修 第一册（2019 年版）Unit 2 Travelling Around 整理 · 学习应用</footer>
+
+<script>
+/* ==================== DATA ==================== */
+const VOCAB = [{"w": "castle", "ph": "/ˈkɑːsl/", "pos": "n.", "cn": "城堡；堡垒", "fm": "Neuschwanstein Castle 新天鹅堡"}, {"w": "apply", "ph": "/əˈplaɪ/", "pos": "vi./vt.", "cn": "申请；请求；应用；涂", "fm": "apply for 申请；application n."}, {"w": "visa", "ph": "/ˈviːzə/", "pos": "n.", "cn": "签证", "fm": "apply for a visa 申请签证"}, {"w": "rent", "ph": "/rent/", "pos": "vt./vi./n.", "cn": "租用；出租；租金", "fm": "rent a car 租车"}, {"w": "pack", "ph": "/pæk/", "pos": "vi./vt./n.", "cn": "收拾（行李）；包装；纸包", "fm": "pack some clothes 收拾衣物"}, {"w": "amazing", "ph": "/əˈmeɪzɪŋ/", "pos": "adj.", "cn": "令人惊奇的；令人惊喜的", "fm": "amaze v. → amazed adj.（人）感到惊奇的"}, {"w": "arrangement", "ph": "/əˈreɪndʒmənt/", "pos": "n.", "cn": "安排；筹备", "fm": "arrange v. 安排；travel arrangements 旅行安排"}, {"w": "extremely", "ph": "/ɪkˈstriːmli/", "pos": "adv.", "cn": "极其；非常", "fm": "extreme adj. 极度的"}, {"w": "source", "ph": "/sɔːs/", "pos": "n.", "cn": "来源；出处", "fm": "sources of information 信息来源"}, {"w": "narrow", "ph": "/ˈnærəʊ/", "pos": "adj./v.", "cn": "狭窄的；使变窄", "fm": "narrow land 狭长地带"}, {"w": "flat", "ph": "/flæt/", "pos": "adj./n.", "cn": "平坦的；扁平的；公寓", "fm": "flat land 平坦的土地"}, {"w": "powerful", "ph": "/ˈpaʊəfl/", "pos": "adj.", "cn": "强有力的；有权势的", "fm": "power n. 力量；电力"}, {"w": "empire", "ph": "/ˈempaɪə(r)/", "pos": "n.", "cn": "帝国", "fm": "the Inca Empire 印加帝国"}, {"w": "emperor", "ph": "/ˈempərə(r)/", "pos": "n.", "cn": "皇帝", "fm": "Emperor Qinshihuang 秦始皇"}, {"w": "site", "ph": "/saɪt/", "pos": "n.", "cn": "地点；位置；现场", "fm": "the famous site 著名遗址"}, {"w": "take control of", "ph": "", "pos": "短语", "cn": "控制；接管", "fm": "Spain took control of Peru."}, {"w": "official", "ph": "/əˈfɪʃl/", "pos": "adj./n.", "cn": "官方的；正式的；官员", "fm": "official language 官方语言"}, {"w": "recognise", "ph": "/ˈrekəgnaɪz/", "pos": "vt.", "cn": "辨别出；承认；认可", "fm": "recognition n.；美语拼写 recognize"}, {"w": "type", "ph": "/taɪp/", "pos": "n./v.", "cn": "类型；种类；打字", "fm": "text type 文本类型"}, {"w": "flight", "ph": "/flaɪt/", "pos": "n.", "cn": "空中航行；航班；航程", "fm": "a return flight 往返航班"}, {"w": "accommodation", "ph": "/əˌkɒməˈdeɪʃn/", "pos": "n.", "cn": "住处；停留处；膳宿", "fm": "accommodate v. 容纳；提供住宿"}, {"w": "unique", "ph": "/juˈniːk/", "pos": "adj.", "cn": "唯一的；独特的；特有的", "fm": "unique to … 为……所特有"}, {"w": "path", "ph": "/pɑːθ/", "pos": "n.", "cn": "小路；路线；道路", "fm": "amazing paths 奇妙的小径"}, {"w": "destination", "ph": "/ˌdestɪˈneɪʃn/", "pos": "n.", "cn": "目的地；终点", "fm": "a popular destination 热门目的地"}, {"w": "other than", "ph": "", "pos": "短语", "cn": "除……以外", "fm": "nothing other than the perfect fit"}, {"w": "admire", "ph": "/ədˈmaɪə(r)/", "pos": "vt.", "cn": "钦佩；赞赏", "fm": "admire the architecture 欣赏建筑"}, {"w": "architecture", "ph": "/ˈɑːkɪtektʃə(r)/", "pos": "n.", "cn": "建筑设计；建筑学", "fm": "architect n. 建筑设计师"}, {"w": "brochure", "ph": "/ˈbrəʊʃə(r)/", "pos": "n.", "cn": "资料（或广告）手册", "fm": "a travel brochure 旅游手册"}, {"w": "package", "ph": "/ˈpækɪdʒ/", "pos": "n./vt.", "cn": "包裹；将……包装好", "fm": "package tour 包价旅游"}, {"w": "contact", "ph": "/ˈkɒntækt/", "pos": "vt./n.", "cn": "联络；联系；接触", "fm": "contact sb 联系某人"}, {"w": "civilisation", "ph": "/ˌsɪvəlaɪˈzeɪʃn/", "pos": "n.", "cn": "文明；文明世界", "fm": "civilise v.；美语拼写 civilization"}, {"w": "make up", "ph": "", "pos": "短语", "cn": "构成；形成", "fm": "be made up of 由……组成"}, {"w": "transport", "ph": "/ˈtrænspɔːt/", "pos": "n./vt.", "cn": "交通运输系统；运输", "fm": "transport goods 运输货物"}, {"w": "hike", "ph": "/haɪk/", "pos": "vi./n.", "cn": "徒步旅行；远足", "fm": "go hiking 去徒步"}, {"w": "economy", "ph": "/ɪˈkɒnəmi/", "pos": "n.", "cn": "经济；节约", "fm": "economic adj. 经济的"}, {"w": "credit", "ph": "/ˈkredɪt/", "pos": "n.", "cn": "借款；信用；称赞；学分", "fm": "credit card 信用卡"}, {"w": "detail", "ph": "/ˈdiːteɪl/", "pos": "n.", "cn": "细节；详情；细微之处", "fm": "in detail 详细地"}, {"w": "check in", "ph": "", "pos": "短语", "cn": "（在旅馆、机场等）登记", "fm": "check out 结账离开"}, {"w": "request", "ph": "/rɪˈkwest/", "pos": "n./vt.", "cn": "（正式或礼貌的）要求；请求", "fm": "at sb's request 应某人要求"}, {"w": "view", "ph": "/vjuː/", "pos": "n.", "cn": "视野；景色；看法", "fm": "point of view 观点"}, {"w": "sight", "ph": "/saɪt/", "pos": "n.", "cn": "景象；视野；视力", "fm": "sights 名胜；see the sights 观光"}, {"w": "statue", "ph": "/ˈstætʃuː/", "pos": "n.", "cn": "雕塑；雕像", "fm": "the Terracotta Army statues 兵马俑雕像"}, {"w": "BCE", "ph": "/ˌbiː siː ˈiː/", "pos": "abbr.", "cn": "公元前（before the Common Era）", "fm": "in the third century BCE 公元前3世纪"}, {"w": "tomb", "ph": "/tuːm/", "pos": "n.", "cn": "坟墓", "fm": "the emperor's tomb 皇帝陵墓"}, {"w": "unearth", "ph": "/ʌnˈɜːθ/", "pos": "vt.", "cn": "挖掘；发掘", "fm": "unearthed adj. 出土的"}, {"w": "comment", "ph": "/ˈkɒment/", "pos": "n./vi.", "cn": "议论；评论；发表意见", "fm": "comment on 对……评论"}];
+const PHRASES = [{"en": "apply for", "cn": "申请", "note": "apply for a visa 申请签证"}, {"en": "take control of", "cn": "控制；接管", "note": "Spain took control of Peru in the 16th century."}, {"en": "other than", "cn": "除……以外", "note": "nothing was needed other than the perfect fit of the stones"}, {"en": "package tour", "cn": "包价旅游", "note": "package n. 包裹 → 打包好的旅行"}, {"en": "make up", "cn": "构成；形成", "note": "be made up of 由……组成"}, {"en": "credit card", "cn": "信用卡", "note": "pay by credit card 用信用卡付款"}, {"en": "check in", "cn": "（在旅馆、机场等）登记", "note": "反义：check out 结账离开"}, {"en": "check out", "cn": "结账离开（旅馆等）", "note": "check out of the hotel 退房"}, {"en": "book tickets", "cn": "订票", "note": "book air tickets online 网上订机票"}, {"en": "book a hotel room", "cn": "预订酒店房间", "note": "make a reservation 预订"}, {"en": "get a passport", "cn": "办护照", "note": "旅行准备第一步"}, {"en": "rent a car", "cn": "租车", "note": "We're renting a car and driving!"}, {"en": "look forward to (doing)", "cn": "盼望；期待", "note": "to 是介词，后接动名词：look forward to seeing …"}, {"en": "can't wait to do", "cn": "迫不及待做某事", "note": "I can't wait to go."}, {"en": "be known as", "cn": "作为……而著名", "note": "be known as a 'Chinese treasure house'"}, {"en": "more than", "cn": "超过；不仅仅", "note": "more than 8,000 statues 八千多尊雕像"}, {"en": "get around", "cn": "到处走动；四处游览", "note": "How is she planning to get around?"}, {"en": "right away", "cn": "立刻；马上", "note": "start sightseeing right away 马上开始观光"}];
+const PATTERNS = [{"en": "I'm travelling around Europe for two weeks with my aunt and uncle.", "cn": "我要和叔叔阿姨在欧洲旅行两周。", "pt": "现在进行时表将来（已安排好的计划）"}, {"en": "We're renting a car and driving!", "cn": "我们要租一辆车自驾！", "pt": "现在进行时表将来"}, {"en": "My parents are taking me to Hong Kong during the October holiday.", "cn": "我父母要在国庆假期带我去香港。", "pt": "现在进行时表将来"}, {"en": "Over the October holiday, my parents and I are planning to go to Xi'an to see the Terracotta Army.", "cn": "国庆假期，我和父母打算去西安看兵马俑。", "pt": "be planning to do 计划做某事"}, {"en": "I've heard that it is an amazing sight, and I can't wait to go.", "cn": "我听说那是一处奇景，我迫不及待想去。", "pt": "can't wait to do 迫不及待做某事"}, {"en": "It's amazing that there are more than 8,000 statues, and no one in modern times knew about them until the 1970s.", "cn": "令人惊叹的是有八千多尊雕像，直到20世纪70年代才有人知道它们。", "pt": "It is + adj. + that 从句；not … until 直到……才"}, {"en": "My dad and I are both looking forward to going to the Shaanxi History Museum.", "cn": "我和爸爸都盼着去陕西历史博物馆。", "pt": "look forward to doing，to 是介词"}, {"en": "We're taking the train, leaving the day before the October holiday begins.", "cn": "我们要坐火车，在国庆假期开始前一天出发。", "pt": "现在分词短语作伴随状语"}, {"en": "So come and experience what Peru has to offer.", "cn": "所以，来体验秘鲁所提供的一切吧。", "pt": "what 引导宾语从句"}, {"en": "Inca builders cut stones to exact sizes so that nothing was needed to hold walls together other than the perfect fit of the stones.", "cn": "印加建筑者把石头切割得尺寸精确，以至于除了石头之间的完美契合，不需要任何东西来固定墙壁。", "pt": "so that 引导结果状语从句；other than 除……以外"}];
+const GRAMMAR = [{"t": "一、现在进行时表将来", "d": "现在进行时（be + doing）除了表示此刻正在发生，还可表示<b>按计划、安排即将发生的动作</b>，常与表示将来时间的状语连用。多用于 go / come / leave / arrive / travel / rent / meet / visit 等位移动词。", "ex": [["课文原句", "I'm <b>travelling</b> around Europe for two weeks with my aunt and uncle."], ["课文原句", "My parents <b>are taking</b> me to Hong Kong during the October holiday."], ["对话原句", "What <b>are</b> you <b>doing</b> this weekend? — Some friends and I <b>are going</b> to that new water park."], ["对比", "I'll visit my grandparents in December.（临时决定）→ I'm visiting my grandparents in December.（已安排好）"]], "tip": "关键区别：be going to 强调“打算/计划”，will 强调“临时决定或预测”，现在进行时强调“已安排妥当的行程”。"}, {"t": "二、旅行准备常用表达", "d": "围绕出行准备，教材给出一组高频动词短语，注意与宾语的正确搭配。", "ex": [["证件", "get a passport 办护照；apply for a visa 申请签证"], ["票务住宿", "book tickets 订票；book a hotel room 订房"], ["行李准备", "pack some clothes 收拾衣物；buy a guidebook 买旅游指南"], ["信息收集", "research the local weather 了解当地天气；rent a car 租车"]], "tip": "book 作动词意为“预订”，book a flight / a hotel / a table 都可用。"}, {"t": "三、预订（Making reservations）常用句型", "d": "电话预订机票、酒店、餐位时的礼貌表达，注意疑问词与句式的完整。", "ex": [["开场", "How can I help you? / I'd like to buy a plane ticket …"], ["询问时间", "When are you travelling? — On the 23rd of December."], ["询问偏好", "Which flight would you prefer? / Would you like to travel business class or economy?"], ["付款", "How would you like to pay? — By credit card."]], "tip": "Would you like …? 比 Do you want …? 更礼貌；I'd like = I would like，语气委婉。"}];
+const TEXTP = [{"en": "PERU is a country on the Pacific coast of South America with three main areas: narrow, dry, flat land running along the coast, the Andes Mountains, and the Amazon rainforest.", "cn": "秘鲁是南美洲太平洋沿岸的一个国家，有三个主要区域：沿狭窄、干燥的平坦海岸地带、安第斯山脉和亚马孙雨林。"}, {"en": "In the 1400s and 1500s, Peru was the centre of the powerful ancient Inca Empire. The Inca emperor lived in the now-famous site Machu Picchu. Spain took control of Peru in the 16th century and ruled until 1821. It is for this reason that Spanish is the main official language of Peru.", "cn": "在15世纪和16世纪，秘鲁是强大的古代印加帝国的中心。印加皇帝居住在如今著名的马丘比丘遗址。西班牙在16世纪控制了秘鲁，一直统治到1821年。正因如此，西班牙语成为秘鲁主要的官方语言。"}, {"en": "A short flight from Cusco takes you from the Andes into the Amazon rainforest. From there, you'll spend one day travelling by boat to your accommodation in the middle of the forest. You can then spend three days exploring the rainforest with a local guide and enjoying the plants and animals unique to the rainforest.", "cn": "从库斯科短途飞行即可从安第斯山脉进入亚马孙雨林。从那里，你将花一天时间乘船前往森林深处的住处。之后你可以花三天时间，在当地向导的带领下探索雨林，欣赏雨林特有的动植物。"}, {"en": "This four-day walking tour will take you on amazing paths through the Andes Mountains on the way to the city of Machu Picchu. After reaching your destination, you will have a day to explore and be amazed by this ancient city. Especially amazing is the Incas' dry stone method of building.", "cn": "这条为期四天的徒步旅行将带你沿着安第斯山脉的奇妙小路前往马丘比丘古城。到达目的地后，你将有一天时间探索这座古城并为之惊叹。尤其令人惊叹的是印加人的干石砌筑法。"}, {"en": "Spend four days enjoying the unique Spanish and local Indian culture high in the Andes at Cusco, the capital of the Inca Empire from the 13th until the 16th century. Stay in a local hotel, visit the museums, admire the architecture, enjoy the excellent local food, and go shopping at the local markets.", "cn": "在安第斯山脉高处的库斯科——13世纪至16世纪印加帝国的首都——花四天时间享受独特的西班牙和当地印第安文化。住在当地酒店，参观博物馆，欣赏建筑，品尝美味的当地美食，并在当地市场购物。"}, {"en": "So come and experience what Peru has to offer: everything from the ancient Inca culture and centuries-old Spanish villages to deep rainforests, high mountains, and a beautiful coastline.", "cn": "所以，来体验秘鲁所提供的一切吧：从古老的印加文化、有数百年历史的西班牙村庄，到幽深的雨林、高耸的山脉和美丽的海岸线，应有尽有。"}];
+const ADVICE = "Dear Xiao Li,\n  My time here in China is going well. I love my new school and classmates. Over the October holiday, my parents and I are planning to go to Xi'an to see the Terracotta Army. I've heard that it is an amazing sight, and I can't wait to go. To me, the story of the Terracotta Army is almost unbelievable. It's amazing that there are more than 8,000 statues, and no one in modern times knew about them until the 1970s.\n  We're also planning to visit several other places in Xi'an. My dad and I are both looking forward to going to the Shaanxi History Museum, because my dad loves history and I have heard that this museum is known as a \"Chinese treasure house\"! We're also going to the Xi'an City Wall and a few other famous sights.\n  We're taking the train, leaving the day before the October holiday begins. We're arriving at 9:30 a.m. and will start sightseeing right away, so I hope we sleep well on the train!\n  I guess that's all for now! I'll write again soon and send photos! Do you have any plans for the coming holiday? Hope to hear from you soon.\nYour friend,\nRichard";
+const EASYMIST = ["现在进行时表将来必须是已安排好的计划：I'm travelling to Europe.（不是此刻正在旅行）", "look forward to 的 to 是介词：look forward to seeing you，不能用 see", "apply for 申请（某物）；apply to 适用于；apply sth to sth 把……涂/应用于……", "amazing（令人惊奇的，形容事物）≠ amazed（感到惊奇的，形容人）", "accommodation 不可数，指“住处”时常用复数或作不可数，注意拼写双 c、双 m", "check in 登记入住 ≠ check out 结账离开，两者意思相反", "take control of 控制；介词 of 不可丢", "other than 除……以外，相当于 except", "be made up of 由……组成；make up 构成，注意主被动", "can't wait to do 迫不及待做某事，后接动词不定式"];
+const QUIZ = [{"id": 1, "mod": "核心词汇", "type": "choice", "q": "“destination”的意思是？", "opts": ["目的地；终点", "出发地", "行李", "航班"], "ans": "目的地；终点"}, {"id": 2, "mod": "核心词汇", "type": "choice", "q": "“amazing”的意思是？", "opts": ["感到惊奇的", "令人惊奇的", "平凡的", "令人失望的"], "ans": "令人惊奇的"}, {"id": 3, "mod": "核心词汇", "type": "fill", "q": "architect（建筑设计师）的名词“建筑学”形式是？（只填单词）", "ans": "architecture", "accept": ["architecture"]}, {"id": 4, "mod": "核心词汇", "type": "fill", "q": "economy（经济）的形容词形式是？（只填单词）", "ans": "economic", "accept": ["economic"]}, {"id": 5, "mod": "核心词汇", "type": "fill", "q": "arrange（安排）的名词形式是？（只填单词）", "ans": "arrangement", "accept": ["arrangement"]}, {"id": 6, "mod": "核心词汇", "type": "choice", "q": "“recognise”的意思是？", "opts": ["认出；承认；认可", "认为……不重要", "重新认识", "承认错误"], "ans": "认出；承认；认可"}, {"id": 7, "mod": "核心词汇", "type": "fill", "q": "“挖掘；发掘”对应的动词是？（只填单词）", "ans": "unearth", "accept": ["unearth"]}, {"id": 8, "mod": "核心词汇", "type": "choice", "q": "“accommodation”的意思是？", "opts": ["住处；膳宿", "住宿费", "交通工具", "旅游手册"], "ans": "住处；膳宿"}, {"id": 9, "mod": "重点短语", "type": "choice", "q": "“申请（签证）”对应的短语是？", "opts": ["apply for", "apply to", "ask for", "look for"], "ans": "apply for"}, {"id": 10, "mod": "重点短语", "type": "choice", "q": "“除……以外”对应的短语是？", "opts": ["other than", "more than", "rather than", "instead of"], "ans": "other than"}, {"id": 11, "mod": "重点短语", "type": "choice", "q": "“控制；接管”对应的短语是？", "opts": ["take control of", "take care of", "take part in", "take place"], "ans": "take control of"}, {"id": 12, "mod": "重点短语", "type": "choice", "q": "look forward to 后面的动词应该用哪种形式？", "opts": ["动词原形", "动词-ing 形式", "过去式", "to do"], "ans": "动词-ing 形式"}, {"id": 13, "mod": "重点短语", "type": "choice", "q": "“结账离开（旅馆）”对应的短语是？", "opts": ["check in", "check out", "check on", "check up"], "ans": "check out"}, {"id": 14, "mod": "重点句型", "type": "choice", "q": "I'm ___ around Europe for two weeks with my aunt and uncle.", "opts": ["travel", "travelling", "will travel", "travelled"], "ans": "travelling"}, {"id": 15, "mod": "重点句型", "type": "choice", "q": "“I can't wait to go.” 的意思是？", "opts": ["我等不及要去", "我不能等着去", "我去不了", "我不想去了"], "ans": "我等不及要去"}, {"id": 16, "mod": "重点句型", "type": "choice", "q": "It's amazing ___ there are more than 8,000 statues.", "opts": ["that", "what", "which", "whether"], "ans": "that"}, {"id": 17, "mod": "重点句型", "type": "fill", "q": "My dad and I are both looking forward to ___ to the Shaanxi History Museum. 用 go 的适当形式（只填一个词）", "ans": "going", "accept": ["going"]}, {"id": 18, "mod": "语法要点", "type": "choice", "q": "现在进行时表示将来，通常强调什么？", "opts": ["临时决定", "已安排好的计划", "过去的经历", "客观事实"], "ans": "已安排好的计划"}, {"id": 19, "mod": "语法要点", "type": "choice", "q": "下列哪个句子表示“已安排好的行程”？", "opts": ["I'll visit my grandma.", "I'm visiting my grandma tomorrow.", "I visited my grandma.", "I would visit my grandma."], "ans": "I'm visiting my grandma tomorrow."}, {"id": 20, "mod": "语法要点", "type": "choice", "q": "“We're renting a car and driving!” 中 renting 用的是什么时态？", "opts": ["一般现在时", "现在进行时", "一般过去时", "现在完成时"], "ans": "现在进行时"}, {"id": 21, "mod": "语法要点", "type": "judge", "q": "现在进行时只能表示“此刻正在做”，不能表示将来。", "ans": "错", "opts": ["对", "错"]}, {"id": 22, "mod": "语法要点", "type": "choice", "q": "预订酒店时，询问对方“您想怎么付款？”应说：", "opts": ["How would you like to pay?", "What do you pay?", "Pay how?", "You pay what?"], "ans": "How would you like to pay?"}, {"id": 23, "mod": "课文理解", "type": "choice", "q": "秘鲁的主要官方语言是？", "opts": ["英语", "西班牙语", "葡萄牙语", "法语"], "ans": "西班牙语"}, {"id": 24, "mod": "课文理解", "type": "choice", "q": "马丘比丘之旅（Machu Picchu Tour）为期几天？", "opts": ["1天", "3天", "4天", "7天"], "ans": "4天"}, {"id": 25, "mod": "课文理解", "type": "choice", "q": "理查德去西安主要想看什么？", "opts": ["陕西历史博物馆", "西安城墙", "兵马俑", "大雁塔"], "ans": "兵马俑"}, {"id": 26, "mod": "课文理解", "type": "choice", "q": "根据课文，兵马俑有多少尊雕像？", "opts": ["约800尊", "8000多尊", "80000多尊", "约6000尊"], "ans": "8000多尊"}, {"id": 27, "mod": "易错辨析", "type": "judge", "q": "look forward to 后面可以接动词原形。", "ans": "错", "opts": ["对", "错"]}, {"id": 28, "mod": "易错辨析", "type": "judge", "q": "amazing 形容事物，amazed 形容人。", "ans": "对", "opts": ["对", "错"]}, {"id": 29, "mod": "易错辨析", "type": "judge", "q": "check in 和 check out 意思相同。", "ans": "错", "opts": ["对", "错"]}, {"id": 30, "mod": "易错辨析", "type": "judge", "q": "apply for a visa 表示“申请签证”。", "ans": "对", "opts": ["对", "错"]}];
+const OVERVIEW_LEAD = "Unit 2 Travelling Around（环游）——围绕“旅行”展开：读秘鲁与中国旅游资讯、听旅行计划、学预订与出行准备、写旅行计划，了解国内外旅行。";
+const QUOTE = "Travel, in the younger sort, is a part of education; in the elder, a part of experience.";
+const QUOTE_BY = "Francis Bacon";
+const QUOTE_CN = "旅行，对年轻人是教育的一部分，对年长者是经验的一部分。——弗朗西斯·培根";
+const GOALS = ["阅读关于秘鲁和中国的旅行文本（Explore Peru / A Travel Plan to Xi'an）", "听人们讨论旅行计划，抓住关键词（Focus on key words）", "谈论旅行准备与预订（make reservations）", "写一封旅行计划邮件（write a travel plan）", "了解国内外旅行（travelling at home and abroad）"];
+const TEXT_TITLE = "TRAVEL PERU · A TRAVEL PLAN TO XI'AN";
+const TEXT_LEAD = "《探索秘鲁》含百科介绍与旅游手册两类文本；《西安旅行计划》是一封写给朋友的邮件。点击“看译文”展开逐段中文对照。";
+const WRITING_TITLE = "A Travel Plan to Xi'an";
+const WRITING_LEAD = "给朋友写旅行计划邮件：先读范文，再看段落结构模板。注意用现在进行时表达已安排好的行程。";
+const WRITING_TABLE_TITLE = "旅行计划邮件结构模板";
+const WTABLE = [["段落", "主旨", "细节"], ["1", "旅行的主要目的", "去西安看兵马俑（the Terracotta Army）"], ["2", "其他计划", "陕西历史博物馆、西安城墙等"], ["3", "交通方式", "乘火车，10月假期前一天出发，上午9:30到达"], ["4", "收尾与期待", "再写信、发照片，询问对方假期计划"]];
+const WORDFAM = [["apply 申请", "application n. 申请；applicant n. 申请人", "apply for a visa 申请签证"], ["amaze 使惊奇", "amazing（物）/ amazed（人）", "be amazed by 对……感到惊奇"], ["arrange 安排", "arrangement n. 安排", "travel arrangements 旅行安排"], ["admire 钦佩", "admirable adj. 令人钦佩的", "admire the architecture 欣赏建筑"], ["economy 经济", "economic adj. 经济的；economical adj. 节约的", "economic development 经济发展"], ["recognise 认出", "recognition n. 承认；认可", "be recognised as 被公认为"], ["unique 独特的", "uniquely adv.；uniqueness n.", "unique to … 为……所特有"], ["civilise 使文明", "civilisation n. 文明", "ancient civilisation 古代文明"], ["accommodate 提供住宿", "accommodation n. 住处", "book accommodation 预订住宿"], ["power 力量", "powerful adj. 强有力的", "a powerful empire 强大的帝国"]];
+const PHRASE_TIP = "高频陷阱：look forward to 中的 <span class='hl'>to 是介词</span>，后接名词或动词 -ing 形式；apply for / take control of / other than 中的介词不可随意替换。";
+const GRAMMAR_LEAD = "本单元语法重点是<b>现在进行时（present continuous tense）表示将来</b>，常用于表达已经安排好、计划好的近期行程；同时归纳旅行与预订常用表达。";
+/* ==================== STATE ==================== */
+const KEY="g1u2_app_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"单元概览"},{id:"vocab",name:"核心词汇"},{id:"phrase",name:"重点短语"},
+  {id:"pattern",name:"重点句型"},{id:"grammar",name:"语法要点"},{id:"text",name:"课文精读"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,VOCAB.length)*0.3)/(total*0.7+VOCAB.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>本单元学什么</h2>
+    <p class="lead">${OVERVIEW_LEAD}</p>
+    <div class="quote">“${QUOTE}” — ${QUOTE_BY}<br>${QUOTE_CN}</div>
+    <h3>学习目标（In this unit, you will…）</h3>
+    <div class="grid2">
+      ${GOALS.map((g,i)=>`<div class="goal"><div class="n">GOAL 0${i+1}</div><p>${g}</p></div>`).join("")}
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>使用说明</h2>
+    <p class="lead">按左侧顺序学，最后做练习闯关。做错的题会自动进入“错题本”，重做正确后即可移出。进度自动保存在本机。</p>
+    <p class="muted">词汇卡片点击可翻面看释义；课文段落点击“看译文”可展开中文对照；“打印/导出”可生成纸质版。</p>
+  </div>`;
+}
+function renderVocab(){
+  const cards=VOCAB.map((v,i)=>`
+    <div class="vcard ${state.flipped[i]?'flip':''}" onclick="flipCard(${i})">
+      <div class="vinner">
+        <div class="vface vfront"><div class="w en">${v.w}</div><div class="ph en">${v.ph||'&nbsp;'}</div><div class="hint">点击翻面看释义 ↻</div></div>
+        <div class="vface vback"><div class="pos">${v.pos}</div><div class="cn">${v.cn}</div><div class="fm">${v.fm||'&nbsp;'}</div></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("s-vocab").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>核心词汇（${VOCAB.length} 个）</h2>
+    <p class="lead">点击卡片翻面记忆：正面单词 + 音标，背面词性 + 释义 + 词族搭配。内容严格来自教材词汇表与单元注释。</p>
+    <div class="vgrid">${cards}</div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>高频词族（构词记忆）</h2>
+    <table><thead><tr><th>动词 / 基础词</th><th>派生词</th><th>核心搭配</th></tr></thead><tbody>
+      ${WORDFAM.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+    </tbody></table>
+  </div>`;
+}
+function flipCard(i){
+  state.flipped[i]=!state.flipped[i];save();
+  const el=document.querySelectorAll(".vcard")[i];if(el)el.classList.toggle("flip",state.flipped[i]);
+}
+function renderPhrase(){
+  document.getElementById("s-phrase").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点短语（${PHRASES.length} 个）</h2>
+    <p class="lead">短语是完形、语法填空和写作的高频考点，注意介词搭配。</p>
+    <table><thead><tr><th style="width:32%">短语</th><th style="width:26%">释义</th><th>搭配要点 / 教材例句</th></tr></thead><tbody>
+    ${PHRASES.map(p=>`<tr><td class="en"><b>${p.en}</b></td><td>${p.cn}</td><td class="muted">${p.note}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">${PHRASE_TIP}</div>
+  </div>`;
+}
+function renderPattern(){
+  document.getElementById("s-pattern").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点句型（${PATTERNS.length} 句）</h2>
+    <p class="lead">全部选自教材课文与单元注释，建议背诵加粗句型，写作可直接迁移。</p>
+    ${PATTERNS.map(p=>`<div class="pattern"><div class="sen en">${p.en}</div><div class="cn">${p.cn}</div><div class="pt">${p.pt}</div></div>`).join("")}
+  </div>`;
+}
+function renderGrammar(){
+  document.getElementById("s-grammar").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>语法要点</h2>
+    <p class="lead">${GRAMMAR_LEAD}</p>
+    ${GRAMMAR.map(g=>`
+      <div class="gram"><div class="t">${g.t}</div><div class="d">${g.d}</div>
+      <table><thead><tr><th style="width:22%">类型</th><th style="width:33%">说明</th><th>例子</th></tr></thead><tbody>
+      ${g.ex.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td class="en">${e[2]}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="tipbar">${g.tip}</div></div>`).join("")}
+  </div>`;
+}
+function renderText(){
+  document.getElementById("s-text").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>课文精读 · ${TEXT_TITLE}</h2>
+    <p class="lead">${TEXT_LEAD}</p>
+    ${TEXTP.map((p,i)=>`<div class="para"><div class="en"><span class="idx">${i+1}</span>${p.en}</div><div class="cn hide">${p.cn}</div><button class="showcn" onclick="toggleCn(this)">看译文</button></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>写作范文 · ${WRITING_TITLE}</h2>
+    <p class="lead">${WRITING_LEAD}</p>
+    <div class="letter en">${ADVICE.replace(/\n/g,"<br>")}</div>
+    <h3>${WRITING_TABLE_TITLE}</h3>
+    <table><thead><tr>${WTABLE[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>
+    ${WTABLE.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>
+    <h3>考前必看 · 易错点清单</h3>
+    ${EASYMIST.map((m,i)=>`<div style="font-size:14px;padding:4px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+function toggleCn(btn){
+  const cn=btn.previousElementSibling;cn.classList.toggle("hide");
+  btn.textContent=cn.classList.contains("hide")?"看译文":"收起译文";
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderVocab();renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderVocab();renderPhrase();renderPattern();renderGrammar();renderText();renderQuiz();
+refreshBadge();refreshRing();
+</script>
+</body>
+</html>
