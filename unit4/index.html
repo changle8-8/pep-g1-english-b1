@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>必修一 Unit 4 Natural Disasters · 专属学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Unit 4 · Natural Disasters<small>人教版《英语》必修 第一册（2019 新课标）· 高一上学期</small></h1>
+      <div class="tagline">核心词汇 → 重点短语 → 重点句型 → 语法要点 → 课文精读 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-vocab"></section>
+  <section class="section" id="s-phrase"></section>
+  <section class="section" id="s-pattern"></section>
+  <section class="section" id="s-grammar"></section>
+  <section class="section" id="s-text"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+
+<div id="toast"></div>
+<footer>内容依据人教版《英语》必修 第一册（2019 年版）Unit 4 Natural Disasters 整理 · 学习应用</footer>
+
+<script>
+/* ==================== DATA ==================== */
+const VOCAB = [{"w": "disaster", "ph": "/dɪˈzɑːstə(r)/", "pos": "n.", "cn": "灾难；灾害", "fm": "natural disaster 自然灾害"}, {"w": "tornado", "ph": "/tɔːˈneɪdəʊ/", "pos": "n.", "cn": "龙卷风；旋风", "fm": "复数 tornadoes 或 tornados"}, {"w": "drought", "ph": "/draʊt/", "pos": "n.", "cn": "旱灾；久旱", "fm": "a severe drought 严重干旱"}, {"w": "landslide", "ph": "/ˈlændslaɪd/", "pos": "n.", "cn": "（山地或悬崖的）崩塌；滑坡", "fm": "land + slide 土地滑落"}, {"w": "slide", "ph": "/slaɪd/", "pos": "vi./vt./n.", "cn": "滑行；滑动；滑坡", "fm": "过去式/过去分词 slid"}, {"w": "tsunami", "ph": "/tsuːˈnɑːmi/", "pos": "n.", "cn": "海啸", "fm": "由地震引发的海啸"}, {"w": "flood", "ph": "/flʌd/", "pos": "n./v.", "cn": "洪水；大量；淹没", "fm": "a serious flood 严重洪灾"}, {"w": "volcanic eruption", "ph": "/vɒlˈkænɪk ɪˈrʌpʃn/", "pos": "短语", "cn": "火山喷发", "fm": "volcano n. 火山；erupt v. 爆发"}, {"w": "magnitude", "ph": "/ˈmæɡnɪtjuːd/", "pos": "n.", "cn": "震级；重大", "fm": "a magnitude of 9.0 震级9.0"}, {"w": "rescue", "ph": "/ˈreskjuː/", "pos": "n./vt.", "cn": "营救；救援", "fm": "rescue worker 救援人员"}, {"w": "damage", "ph": "/ˈdæmɪdʒ/", "pos": "vt./n.", "cn": "损害；破坏；损坏", "fm": "cause damage 造成破坏"}, {"w": "destroy", "ph": "/dɪˈstrɔɪ/", "pos": "vt.", "cn": "摧毁；毁灭", "fm": "destruction n. 破坏"}, {"w": "evacuate", "ph": "/ɪˈvækjueɪt/", "pos": "vt./vi.", "cn": "疏散；撤出；撤离", "fm": "evacuation n. 疏散"}, {"w": "helicopter", "ph": "/ˈhelɪkɒptə(r)/", "pos": "n.", "cn": "直升机", "fm": "by helicopter 乘直升机"}, {"w": "death", "ph": "/deθ/", "pos": "n.", "cn": "死；死亡", "fm": "die v. 死亡；dead adj. 死的"}, {"w": "affect", "ph": "/əˈfekt/", "pos": "vt.", "cn": "影响；侵袭；深深打动", "fm": "effect n. 影响（名词，注意区分）"}, {"w": "shelter", "ph": "/ˈʃeltə(r)/", "pos": "n./vt./vi.", "cn": "避难处；庇护；躲避", "fm": "take shelter 躲避"}, {"w": "crack", "ph": "/kræk/", "pos": "n./vi./vt.", "cn": "裂纹；裂缝；使破裂", "fm": "deep cracks 深深的裂缝"}, {"w": "gas", "ph": "/ɡæs/", "pos": "n.", "cn": "气体；燃气；汽油", "fm": "smelly gas 有臭味的气体"}, {"w": "as if", "ph": "", "pos": "短语", "cn": "似乎；好像；仿佛", "fm": "It seemed as if the world were coming to an end."}, {"w": "ruin", "ph": "/ˈruːɪn/", "pos": "n./vt.", "cn": "破坏；毁坏；废墟", "fm": "in ruins 严重受损；破败不堪"}, {"w": "percent", "ph": "/pəˈsent/", "pos": "n./adj./adv.", "cn": "百分之……；每一百中", "fm": "75 percent 75%"}, {"w": "brick", "ph": "/brɪk/", "pos": "n.", "cn": "砖；砖块", "fm": "bricks covered the ground 砖块遍地"}, {"w": "metal", "ph": "/ˈmetl/", "pos": "n.", "cn": "金属", "fm": "useless pieces of metal 无用的金属片"}, {"w": "shock", "ph": "/ʃɒk/", "pos": "n./vt.", "cn": "震惊；令人震惊的事；使震惊", "fm": "in shock 震惊；吃惊"}, {"w": "electricity", "ph": "/ɪˌlekˈtrɪsəti/", "pos": "n.", "cn": "电；电能", "fm": "electric adj. 电的"}, {"w": "trap", "ph": "/træp/", "pos": "vt./n.", "cn": "使落入险境；陷阱", "fm": "be trapped 被困"}, {"w": "bury", "ph": "/ˈberi/", "pos": "vt.", "cn": "埋葬；安葬", "fm": "be buried under the ruins 被埋在废墟下"}, {"w": "breathe", "ph": "/briːð/", "pos": "vi./vt.", "cn": "呼吸", "fm": "breath n. 呼吸；the city began to breathe again 城市重新呼吸"}, {"w": "revive", "ph": "/rɪˈvaɪv/", "pos": "vt./vi.", "cn": "复活；使苏醒；振兴", "fm": "revival n. 振兴；复苏"}, {"w": "effort", "ph": "/ˈefət/", "pos": "n.", "cn": "努力；艰难的尝试", "fm": "make efforts to do 努力做某事"}, {"w": "unify", "ph": "/ˈjuːnɪfaɪ/", "pos": "vi./vt.", "cn": "统一；使成一体", "fm": "unified adj. 统一的"}, {"w": "wisdom", "ph": "/ˈwɪzdəm/", "pos": "n.", "cn": "智慧；才智", "fm": "wise adj. 明智的"}, {"w": "context", "ph": "/ˈkɒntekst/", "pos": "n.", "cn": "上下文；语境；背景", "fm": "use context to understand new words 利用语境猜词"}, {"w": "suffer", "ph": "/ˈsʌfə(r)/", "pos": "vt./vi.", "cn": "遭受；蒙受；受苦", "fm": "suffer from 患（病）；遭受"}, {"w": "volcano", "ph": "/vɒlˈkeɪnəʊ/", "pos": "n.", "cn": "火山", "fm": "复数 volcanoes 或 volcanos"}, {"w": "erupt", "ph": "/ɪˈrʌpt/", "pos": "vi./vt.", "cn": "（火山）爆发；喷出", "fm": "eruption n. 喷发"}, {"w": "supply", "ph": "/səˈplaɪ/", "pos": "n./vt.", "cn": "供应（量）；补给；供应", "fm": "supplies 补给品"}, {"w": "typhoon", "ph": "/taɪˈfuːn/", "pos": "n.", "cn": "台风", "fm": "西太平洋的热带气旋"}, {"w": "in the open air", "ph": "", "pos": "短语", "cn": "露天；在户外", "fm": "put up shelters in the open air 在户外搭帐篷"}, {"w": "hurricane", "ph": "/ˈhʌrɪkən/", "pos": "n.", "cn": "（尤指西大西洋的）飓风", "fm": "大西洋的强热带气旋"}, {"w": "survive", "ph": "/səˈvaɪv/", "pos": "vi./vt.", "cn": "生存；存活；幸存", "fm": "survivor n. 幸存者；survival n. 幸存"}, {"w": "power", "ph": "/ˈpaʊə(r)/", "pos": "n.", "cn": "电力供应；能量；力量；控制力", "fm": "power lines 电线"}, {"w": "tap", "ph": "/tæp/", "pos": "vi./vt./n.", "cn": "轻叩；轻敲；水龙头", "fm": "tap the door 敲门"}, {"w": "whistle", "ph": "/ˈwɪsl/", "pos": "vi./vt./n.", "cn": "吹口哨；哨子（声）", "fm": "a whistle 一个哨子"}, {"w": "emergency", "ph": "/ɪˈmɜːdʒənsi/", "pos": "n.", "cn": "突发事件；紧急情况", "fm": "emergency kit 应急包"}, {"w": "calm", "ph": "/kɑːm/", "pos": "adj./vt.", "cn": "镇静的；沉着的；使平静", "fm": "keep calm 保持冷静；calm down 平静下来"}, {"w": "aid", "ph": "/eɪd/", "pos": "n./vi./vt.", "cn": "援助；帮助；救援物资", "fm": "first aid 急救"}, {"w": "kit", "ph": "/kɪt/", "pos": "n.", "cn": "成套工具；成套设备", "fm": "first aid kit 急救箱"}, {"w": "on hand", "ph": "", "pos": "短语", "cn": "现有（尤指帮助）", "fm": "keep supplies on hand 备有物资"}, {"w": "crash", "ph": "/kræʃ/", "pos": "vi./vt./n.", "cn": "碰撞；撞击；撞车", "fm": "crash into 撞上"}, {"w": "sweep", "ph": "/swiːp/", "pos": "vt./vi.", "cn": "打扫；清扫", "fm": "过去式/过去分词 swept"}, {"w": "sweep away", "ph": "", "pos": "短语", "cn": "消灭；彻底消除", "fm": "were swept away by huge waves 被巨浪卷走"}, {"w": "wave", "ph": "/weɪv/", "pos": "n./vi./vt.", "cn": "海浪；波浪；挥手", "fm": "huge waves 巨浪"}, {"w": "strike", "ph": "/straɪk/", "pos": "vi./vt./n.", "cn": "侵袭；突击；击打；罢工", "fm": "过去式 struck，过去分词 struck/stricken"}, {"w": "deliver", "ph": "/dɪˈlɪvə(r)/", "pos": "vt./vi.", "cn": "递送；传达；发表", "fm": "deliver food and supplies 运送食品物资"}, {"w": "summary", "ph": "/ˈsʌməri/", "pos": "n.", "cn": "总结；概括；概要", "fm": "summarise v. 总结；write a summary 写摘要"}, {"w": "effect", "ph": "/ɪˈfekt/", "pos": "n.", "cn": "影响；结果；效果", "fm": "与 affect（动词）区分"}, {"w": "length", "ph": "/leŋθ/", "pos": "n.", "cn": "长；长度", "fm": "long adj. 长的"}];
+const PHRASES = [{"en": "natural disaster", "cn": "自然灾害", "note": "如 earthquake / tsunami / typhoon / flood"}, {"en": "take control of", "cn": "控制；接管", "note": "（本单元复现）"}, {"en": "in ruins", "cn": "严重受损；破败不堪", "note": "a large city lay in ruins 大城市沦为废墟"}, {"en": "in shock", "cn": "震惊；吃惊", "note": "People were in shock. 人们都很震惊。"}, {"en": "as if", "cn": "似乎；好像；仿佛", "note": "It seemed as if the world were coming to an end."}, {"en": "dig out", "cn": "挖出；发现", "note": "dig out those who were trapped 挖出被困者"}, {"en": "in the open air", "cn": "露天；在户外", "note": "put up shelters in the open air 在户外搭帐篷"}, {"en": "on hand", "cn": "现有（尤指帮助）", "note": "supplies on hand 手头现有的物资"}, {"en": "first aid kit", "cn": "急救箱", "note": "应急物品清单之一"}, {"en": "keep calm", "cn": "保持冷静", "note": "first of all, stay calm 首先保持冷静"}, {"en": "sweep away", "cn": "消灭；彻底消除", "note": "were swept away by huge waves 被巨浪卷走"}, {"en": "come to an end", "cn": "结束；告终", "note": "the world were coming to an end 世界末日到了"}, {"en": "get back up on one's feet", "cn": "重新站起来；恢复", "note": "Tangshan started to revive itself and get back up on its feet."}, {"en": "suffer from", "cn": "患（病）；遭受", "note": "suffering from terrible injuries 身受重伤"}, {"en": "be trapped", "cn": "被困", "note": "those who were trapped 被困的人"}, {"en": "a number of", "cn": "许多；大量", "note": "The number of people who were killed … 死亡人数……（注意区分 the number of）"}, {"en": "provide … for", "cn": "为……提供", "note": "provide medical care 提供医疗护理"}, {"en": "make sure", "cn": "确保；确信", "note": "make sure you also have time to rest 确保有时间休息"}];
+const PATTERNS = [{"en": "Strange things were happening in the countryside of northeastern Hebei.", "cn": "河北东北部的乡村当时正发生着奇怪的事情。", "pt": "过去进行时描述背景"}, {"en": "There were deep cracks that appeared in the well walls.", "cn": "井壁上出现了深深的裂缝。", "pt": "there be 句型 + that 引导定语从句"}, {"en": "It seemed as if the world were coming to an end!", "cn": "似乎世界末日就要到了！", "pt": "as if 引导表语从句，常用虚拟语气 were"}, {"en": "A huge crack, eight kilometres long and 30 metres wide, cut across houses, roads, and waterways.", "cn": "一条8公里长、30米宽的巨大裂缝横穿房屋、道路和水道。", "pt": "形容词短语作后置定语；主语与谓语分隔"}, {"en": "Two thirds of the people who lived there were dead or injured.", "cn": "住在那里的三分之二的人死亡或受伤。", "pt": "分数表达；who 引导定语从句"}, {"en": "Everywhere survivors looked, there was nothing but ruins.", "cn": "幸存者目光所及之处，只有废墟。", "pt": "everywhere 引导让步状语从句；nothing but 只有"}, {"en": "Bricks covered the ground like red autumn leaves, but no wind could blow them away.", "cn": "砖块像红色的秋叶一样铺满地面，但没有风能把它们吹走。", "pt": "like 引导比喻；比喻修辞"}, {"en": "Soon after the quakes, the army sent 150,000 soldiers to Tangshan to dig out those who were trapped and to bury the dead.", "cn": "地震后不久，军队派出15万名士兵前往唐山，挖出被困者并掩埋死者。", "pt": "不定式作目的状语；those who … ……的人们"}, {"en": "Workers built shelters for survivors whose homes had been destroyed.", "cn": "工人们为房屋被毁的幸存者建造了住所。", "pt": "whose 引导定语从句，表所属关系"}, {"en": "Tangshan city has proved to China and the rest of the world that in times of disaster, people must unify and show the wisdom to stay positive and rebuild for a brighter future.", "cn": "唐山市向中国和世界证明，在灾难时刻，人们必须团结起来，展现保持积极、重建美好未来的智慧。", "pt": "prove to sb that 从句；in times of 在……时期"}];
+const GRAMMAR = [{"t": "一、关系代词的基本用法", "d": "定语从句中，<b>关系代词</b>指代人或物，并在从句中充当主语、宾语或定语。选择时先看先行词指人还是指物，再看在从句中作什么成分。", "ex": [["that", "指人或物，作主语/宾语", "The earthquake <b>that</b> my great-grandma cannot forget …"], ["which", "指物，作主语/宾语", "The supplies <b>which</b> were provided to the disaster area …"], ["who / whom", "指人，作主语 / 宾语", "The couple <b>who</b> live next to us …"], ["whose", "指人或物，作定语（……的）", "Mr Li is an architect <b>whose</b> designs have won praise."]], "tip": "先行词被 all、everything、the only、the first、形容词最高级修饰时，通常用 that 而不用 which。"}, {"t": "二、介词 + 关系代词", "d": "当关系代词在从句中作介词宾语时，介词可前置，构成 <b>介词 + which / whom</b>。此时不能用 that，也不能省略关系代词。", "ex": [["介词 + whom", "A doctor <b>with whom</b> James used to work died in the earthquake."], ["介词 + which", "This is the house <b>in which</b> he lived.（= where he lived）"], ["介词后置", "The soldier <b>by whom</b> she was rescued … = The soldier <b>whom</b> she was rescued by …"], ["注意", "介词前置时只能用 which（物）或 whom（人），不能用 who / that"]], "tip": "判断方法：把从句还原成完整句子，看介词后面缺的是宾语，介词即可前置。"}, {"t": "三、关系代词的省略", "d": "关系代词在定语从句中<b>作宾语时可以省略</b>（介词前置时除外）；<b>作主语时不能省略</b>。", "ex": [["作宾语可省", "The building (that/which) they built is still standing."], ["作主语不可省", "The people <b>who</b> lived there were dead or injured."], ["介词前置不可省", "the person <b>to whom</b> you spoke（不可省略 whom）"], ["译文", "定语从句译成“……的”，放在先行词前"]], "tip": "先找先行词，再看从句缺什么成分：缺主语→关系代词不可省；缺宾语→可省。"}];
+const TEXTP = [{"en": "Strange things were happening in the countryside of northeastern Hebei. For several days, the water in the village wells rose and fell, rose and fell. There were deep cracks that appeared in the well walls. At least one well had some smelly gas coming out of it. Chickens and even pigs were too nervous to eat, and dogs refused to go inside buildings.", "cn": "河北东北部的乡村正发生着奇怪的事情。几天来，村里井里的水涨了又落、涨了又落。井壁上出现了深深的裂缝。至少有一口井里冒出有臭味的气体。鸡甚至猪都紧张得不吃东西，狗也拒绝进入建筑物。"}, {"en": "Mice ran out of the fields looking for places to hide, and fish jumped out of the water. At about 3:00 a.m., on 28 July 1976, bright lights were seen in the sky outside the city of Tangshan and loud noises were heard. But the city's one million people were asleep as usual that night.", "cn": "老鼠跑出田野寻找藏身之处，鱼儿跳出水面。1976年7月28日凌晨约3点，唐山市外的天空中出现了亮光，还听到了巨大的声响。但那天夜里，这座城市的一百万居民像往常一样睡着了。"}, {"en": "At 3:42 a.m., everything began to shake. It seemed as if the world were coming to an end! Eleven kilometres directly below the city, one of the most deadly earthquakes of the 20th century had begun, a quake that even caused damage more than 150 kilometres away in Beijing. Nearly one third of the whole nation felt it!", "cn": "凌晨3点42分，一切开始摇晃。似乎世界末日到了！在城市正下方11公里处，20世纪最致命的地震之一发生了，这场地震甚至在150多公里外的北京造成了破坏。全国近三分之一的人都感觉到了！"}, {"en": "A huge crack, eight kilometres long and 30 metres wide, cut across houses, roads, and waterways. Hard hills of rock became rivers of dirt. In less than one minute, a large city lay in ruins. Two thirds of the people who lived there were dead or injured. The number of people who were killed or badly injured in the quake was more than 400,000.", "cn": "一条8公里长、30米宽的巨大裂缝横穿房屋、道路和水道。坚硬的岩石山变成了泥土之河。不到一分钟，一座大城市沦为废墟。住在那里的人有三分之二死亡或受伤。在地震中死亡或重伤的人数超过40万。"}, {"en": "Everywhere survivors looked, there was nothing but ruins. Nearly everything in the city was destroyed. Bricks covered the ground like red autumn leaves, but no wind could blow them away. Most bridges had fallen or were not safe to cross. The railway tracks were now useless pieces of metal.", "cn": "幸存者目光所及之处，只有废墟。城里几乎所有东西都被摧毁了。砖块像红色的秋叶一样铺满地面，但没有任何风能把它们吹走。大多数桥梁已经倒塌或无法安全通行。铁轨如今成了无用的金属片。"}, {"en": "But hope was not lost. Soon after the quakes, the army sent 150,000 soldiers to Tangshan to dig out those who were trapped and to bury the dead. More than 10,000 doctors and nurses came to provide medical care. Workers built shelters for survivors whose homes had been destroyed.", "cn": "但希望并未破灭。地震后不久，军队派出15万名士兵前往唐山，挖出被困者并掩埋死者。一万多名医生和护士前来提供医疗护理。工人们为房屋被毁的幸存者建造了住所。"}, {"en": "Tangshan started to revive itself and get back up on its feet. With strong support from the government and the tireless efforts of the city's people, a new Tangshan was built upon the earthquake ruins. The new city has become a home to more than seven million people, with great improvements in transportation, industry, and environment.", "cn": "唐山开始复苏并重新站起来。在政府的大力支持和市民不懈的努力下，一座新的唐山在地震废墟上建成。这座新城成为700多万人的家园，交通、工业和环境都有了巨大改善。"}];
+const ADVICE = "TSUNAMI HITS ASIA: OVER 6,500 DEAD\nBy Robert Woodhouse, Monday, 27 December 2004\n\nThe most powerful earthquake in the past 40 years caused a tsunami that crashed into coastlines across Asia yesterday, killing more than 6,500 people in Indonesia, India, Thailand, Malaysia, and at least four other countries. Fishermen, tourists, hotels, homes, and cars were swept away by huge waves caused by the strong earthquake that reached a magnitude of 9.0.\n\nIn Sri Lanka, some 1,600 kilometres west of the quake centre, the number of deaths stood at 2,498, and one million more were affected by the tsunami, government officials said. Indian officials said as many as 1,900 had been killed along the southern coast.\n\n\"I was having breakfast with my three children when water started filling my home. We had to leave everything and run to safety,\" said Chandra Theeravit, a local Thai woman.\n\nThousands of people are still missing, and the number of deaths is expected to grow even higher over the next few days. Foreign aid is being organised for the tsunami-hit countries. However, dangerous conditions and damaged roads will make it difficult to deliver food and supplies.\n\n— Summary —\nOn 26 December 2004, a tsunami killed more than 6,500 tourists, fishermen, and other locals in Asia. Thousands of people are missing and the number of deaths is expected to grow. The damage caused by the tsunami is making it difficult for rescue workers to help the survivors.";
+const EASYMIST = ["affect 是动词“影响”；effect 是名词“影响；效果”，词性不要混用", "the number of + 复数名词，谓语用单数；a number of + 复数名词，谓语用复数", "in ruins 破败不堪；in shock 震惊；固定搭配介词不可换", "as if 引导从句常用虚拟语气：It seemed as if the world were（不用 was）coming to an end.", "destroy（彻底摧毁）语气强于 damage（损坏），程度不同", "die（动）→ death（名）→ dead（形），三词词性分明", "rescue 营救；save 拯救；rescue worker 救援人员", "介词 + 关系代词只能用 which（物）/ whom（人），不能用 that / who", "关系代词作主语不可省略，作宾语可省略（介词前置时除外）", "sweep 的过去式和过去分词都是 swept；strike 的过去分词是 struck/stricken"];
+const QUIZ = [{"id": 1, "mod": "核心词汇", "type": "choice", "q": "“disaster”的意思是？", "opts": ["灾难；灾害", " disaster 地区", "危险信号", "救援"], "ans": "灾难；灾害"}, {"id": 2, "mod": "核心词汇", "type": "choice", "q": "“tsunami”的意思是？", "opts": ["海啸", "龙卷风", "台风", "洪水"], "ans": "海啸"}, {"id": 3, "mod": "核心词汇", "type": "fill", "q": "die（死）的名词形式是？（只填单词）", "ans": "death", "accept": ["death"]}, {"id": 4, "mod": "核心词汇", "type": "fill", "q": "survive（幸存）的名词“幸存者”形式是？（只填单词）", "ans": "survivor", "accept": ["survivor"]}, {"id": 5, "mod": "核心词汇", "type": "fill", "q": "“影响；效果”的名词形式是？（只填单词）", "ans": "effect", "accept": ["effect"]}, {"id": 6, "mod": "核心词汇", "type": "choice", "q": "“in ruins”的意思是？", "opts": ["严重受损；破败不堪", "在废墟之中旅行", "倒塌的建筑", "重建"], "ans": "严重受损；破败不堪"}, {"id": 7, "mod": "核心词汇", "type": "fill", "q": "erupt（喷发）的名词形式是？（只填单词）", "ans": "eruption", "accept": ["eruption"]}, {"id": 8, "mod": "核心词汇", "type": "choice", "q": "“shelter”的意思是？", "opts": ["避难处；庇护", "遮蔽物；贝壳", "壳体", "掩体车"], "ans": "避难处；庇护"}, {"id": 9, "mod": "重点短语", "type": "choice", "q": "“似乎；好像；仿佛”对应的短语是？", "opts": ["as if", "even if", "as for", "as well"], "ans": "as if"}, {"id": 10, "mod": "重点短语", "type": "choice", "q": "the number of 后面的谓语动词通常用？", "opts": ["单数", "复数", "原形", "过去式"], "ans": "单数"}, {"id": 11, "mod": "重点短语", "type": "choice", "q": "“被卷走；彻底消除”对应的短语是？", "opts": ["sweep away", "blow away", "take away", "put away"], "ans": "sweep away"}, {"id": 12, "mod": "重点短语", "type": "choice", "q": "“保持冷静”对应的短语是？", "opts": ["keep calm", "keep quiet", "keep silent", "keep still"], "ans": "keep calm"}, {"id": 13, "mod": "重点短语", "type": "choice", "q": "“露天；在户外”对应的短语是？", "opts": ["in the open air", "in the air", "on the air", "by the air"], "ans": "in the open air"}, {"id": 14, "mod": "重点句型", "type": "choice", "q": "It seemed ___ the world were coming to an end!", "opts": ["as if", "even if", "if only", "as though not"], "ans": "as if"}, {"id": 15, "mod": "重点句型", "type": "choice", "q": "Workers built shelters for survivors ___ homes had been destroyed.", "opts": ["who", "whom", "whose", "which"], "ans": "whose"}, {"id": 16, "mod": "重点句型", "type": "choice", "q": "“there was nothing but ruins” 的意思是？", "opts": ["只有废墟", "没有废墟", "废墟之外什么都没有", "不只是废墟"], "ans": "只有废墟"}, {"id": 17, "mod": "重点句型", "type": "fill", "q": "The number of people who ___ killed in the quake was more than 400,000. 用 be 的适当形式（只填一个词）", "ans": "were", "accept": ["were"]}, {"id": 18, "mod": "语法要点", "type": "choice", "q": "“A doctor with whom James used to work” 中 with whom 可以替换成？", "opts": ["who", "that", "whom … with", "which"], "ans": "whom … with"}, {"id": 19, "mod": "语法要点", "type": "choice", "q": "介词 + 关系代词结构中，指物时应使用？", "opts": ["which", "that", "who", "what"], "ans": "which"}, {"id": 20, "mod": "语法要点", "type": "choice", "q": "关系代词在定语从句中作什么成分时不能省略？", "opts": ["主语", "宾语", "表语", "定语"], "ans": "主语"}, {"id": 21, "mod": "语法要点", "type": "judge", "q": "介词提前时，可以用 that 引导定语从句。", "ans": "错", "opts": ["对", "错"]}, {"id": 22, "mod": "语法要点", "type": "choice", "q": "“There were deep cracks that appeared in the well walls.” 中 that 在从句中作？", "opts": ["主语", "宾语", "定语", "状语"], "ans": "主语"}, {"id": 23, "mod": "课文理解", "type": "choice", "q": "唐山大地震发生在什么时间？", "opts": ["1976年7月28日凌晨", "2004年12月26日", "2008年5月12日", "1996年7月28日"], "ans": "1976年7月28日凌晨"}, {"id": 24, "mod": "课文理解", "type": "choice", "q": "文中提到地震前哪件事不是异常现象？", "opts": ["井水涨落", "井壁裂缝", "人们正常入睡", "动物焦躁不安"], "ans": "人们正常入睡"}, {"id": 25, "mod": "课文理解", "type": "choice", "q": "地震后军队派出多少士兵救援？", "opts": ["15,000", "150,000", "1,500", "10,000"], "ans": "150,000"}, {"id": 26, "mod": "课文理解", "type": "choice", "q": "“the city began to breathe again” 意为？", "opts": ["城市开始复苏", "城市空气质量变好", "市民开始锻炼", "城里重新有人呼吸"], "ans": "城市开始复苏"}, {"id": 27, "mod": "易错辨析", "type": "judge", "q": "affect 通常作动词，effect 通常作名词。", "ans": "对", "opts": ["对", "错"]}, {"id": 28, "mod": "易错辨析", "type": "judge", "q": "a number of 作主语时，谓语动词用单数。", "ans": "错", "opts": ["对", "错"]}, {"id": 29, "mod": "易错辨析", "type": "judge", "q": "as if 从句中表示与事实不符的情况时，be 动词常用 were。", "ans": "对", "opts": ["对", "错"]}, {"id": 30, "mod": "易错辨析", "type": "judge", "q": "关系代词在从句中作宾语时一定不能省略。", "ans": "错", "opts": ["对", "错"]}];
+const OVERVIEW_LEAD = "Unit 4 Natural Disasters（自然灾害）——围绕“灾害与救灾”展开：读唐山大地震与海啸报道、听灾害新闻、学习避险指令、写新闻摘要。";
+const QUOTE = "Live to Tell: Raising Awareness, Reducing Mortality.";
+const QUOTE_BY = "United Nations International Strategy for Disaster Reduction (2016)";
+const QUOTE_CN = "活下来去讲述：提高意识，减少死亡。——联合国国际减灾战略（2016）";
+const GOALS = ["阅读关于自然灾害的文章（The Night the Earth Didn't Sleep）", "听灾害新闻报道，讨论防灾安全措施", "写新闻摘要（write a summary）", "了解救灾工作（disaster relief work）"];
+const TEXT_TITLE = "THE NIGHT THE EARTH DIDN'T SLEEP";
+const TEXT_LEAD = "《地球未眠之夜》记述1976年唐山大地震的预兆、破坏、救援与重建。点击“看译文”展开逐段中文对照。";
+const WRITING_TITLE = "Write a Summary";
+const WRITING_LEAD = "写新闻摘要：抓住 time / place / event / cause / effect / following events 六要素，篇幅约为原文的三分之一。";
+const WRITING_TABLE_TITLE = "新闻摘要六要素模板";
+const WTABLE = [["要素", "含义", "本文对应内容"], ["date / time", "时间", "26 December 2004"], ["place", "地点", "coastlines across Asia（印尼、印度、泰国等）"], ["event", "事件", "a powerful earthquake caused a tsunami"], ["cause", "原因", "earthquake of magnitude 9.0"], ["effect / following events", "影响与后续", "6,500+ dead；rescue made difficult by damaged roads"]];
+const WORDFAM = [["destroy 摧毁", "destruction n. 破坏；destructive adj. 破坏性的", "destroy the city 摧毁城市"], ["damage 损害", "damaged adj. 受损的", "cause great damage 造成巨大破坏"], ["die 死", "death n. 死亡；dead adj. 死的；dying 垂死的", "the number of deaths 死亡人数"], ["affect 影响（动）", "effect n. 影响（名）；effective adj. 有效的", "be deeply affected 深受触动"], ["survive 幸存", "survivor n. 幸存者；survival n. 幸存", "survive the earthquake 在地震中幸存"], ["injure 使受伤", "injured adj. 受伤的；injury n. 伤害", "the injured 伤员"], ["rescue 营救", "rescuer n. 救援者", "rescue the trapped 营救被困者"], ["revive 复苏", "revival n. 振兴；revived adj. 复苏的", "the city began to revive 城市开始复苏"], ["erupt 喷发", "eruption n. 喷发", "a volcanic eruption 火山喷发"], ["wise 明智的", "wisdom n. 智慧；wisely adv. 明智地", "show the wisdom to rebuild 展现重建的智慧"]];
+const PHRASE_TIP = "高频陷阱：<span class='hl'>the number of</span>（……的数量，谓语单数）≠ <span class='hl'>a number of</span>（许多，谓语复数）；in ruins / in shock 中介词 in 不可换。";
+const GRAMMAR_LEAD = "本单元语法重点是<b>限制性定语从句（restrictive relative clauses）</b>，用 that / which / who / whom / whose 引导，修饰并限定前面的名词或代词。";
+/* ==================== STATE ==================== */
+const KEY="g1u4_app_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"单元概览"},{id:"vocab",name:"核心词汇"},{id:"phrase",name:"重点短语"},
+  {id:"pattern",name:"重点句型"},{id:"grammar",name:"语法要点"},{id:"text",name:"课文精读"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,VOCAB.length)*0.3)/(total*0.7+VOCAB.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>本单元学什么</h2>
+    <p class="lead">${OVERVIEW_LEAD}</p>
+    <div class="quote">“${QUOTE}” — ${QUOTE_BY}<br>${QUOTE_CN}</div>
+    <h3>学习目标（In this unit, you will…）</h3>
+    <div class="grid2">
+      ${GOALS.map((g,i)=>`<div class="goal"><div class="n">GOAL 0${i+1}</div><p>${g}</p></div>`).join("")}
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>使用说明</h2>
+    <p class="lead">按左侧顺序学，最后做练习闯关。做错的题会自动进入“错题本”，重做正确后即可移出。进度自动保存在本机。</p>
+    <p class="muted">词汇卡片点击可翻面看释义；课文段落点击“看译文”可展开中文对照；“打印/导出”可生成纸质版。</p>
+  </div>`;
+}
+function renderVocab(){
+  const cards=VOCAB.map((v,i)=>`
+    <div class="vcard ${state.flipped[i]?'flip':''}" onclick="flipCard(${i})">
+      <div class="vinner">
+        <div class="vface vfront"><div class="w en">${v.w}</div><div class="ph en">${v.ph||'&nbsp;'}</div><div class="hint">点击翻面看释义 ↻</div></div>
+        <div class="vface vback"><div class="pos">${v.pos}</div><div class="cn">${v.cn}</div><div class="fm">${v.fm||'&nbsp;'}</div></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("s-vocab").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>核心词汇（${VOCAB.length} 个）</h2>
+    <p class="lead">点击卡片翻面记忆：正面单词 + 音标，背面词性 + 释义 + 词族搭配。内容严格来自教材词汇表与单元注释。</p>
+    <div class="vgrid">${cards}</div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>高频词族（构词记忆）</h2>
+    <table><thead><tr><th>动词 / 基础词</th><th>派生词</th><th>核心搭配</th></tr></thead><tbody>
+      ${WORDFAM.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+    </tbody></table>
+  </div>`;
+}
+function flipCard(i){
+  state.flipped[i]=!state.flipped[i];save();
+  const el=document.querySelectorAll(".vcard")[i];if(el)el.classList.toggle("flip",state.flipped[i]);
+}
+function renderPhrase(){
+  document.getElementById("s-phrase").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点短语（${PHRASES.length} 个）</h2>
+    <p class="lead">短语是完形、语法填空和写作的高频考点，注意介词搭配。</p>
+    <table><thead><tr><th style="width:32%">短语</th><th style="width:26%">释义</th><th>搭配要点 / 教材例句</th></tr></thead><tbody>
+    ${PHRASES.map(p=>`<tr><td class="en"><b>${p.en}</b></td><td>${p.cn}</td><td class="muted">${p.note}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">${PHRASE_TIP}</div>
+  </div>`;
+}
+function renderPattern(){
+  document.getElementById("s-pattern").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点句型（${PATTERNS.length} 句）</h2>
+    <p class="lead">全部选自教材课文与单元注释，建议背诵加粗句型，写作可直接迁移。</p>
+    ${PATTERNS.map(p=>`<div class="pattern"><div class="sen en">${p.en}</div><div class="cn">${p.cn}</div><div class="pt">${p.pt}</div></div>`).join("")}
+  </div>`;
+}
+function renderGrammar(){
+  document.getElementById("s-grammar").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>语法要点</h2>
+    <p class="lead">${GRAMMAR_LEAD}</p>
+    ${GRAMMAR.map(g=>`
+      <div class="gram"><div class="t">${g.t}</div><div class="d">${g.d}</div>
+      <table><thead><tr><th style="width:22%">类型</th><th style="width:33%">说明</th><th>例子</th></tr></thead><tbody>
+      ${g.ex.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td class="en">${e[2]}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="tipbar">${g.tip}</div></div>`).join("")}
+  </div>`;
+}
+function renderText(){
+  document.getElementById("s-text").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>课文精读 · ${TEXT_TITLE}</h2>
+    <p class="lead">${TEXT_LEAD}</p>
+    ${TEXTP.map((p,i)=>`<div class="para"><div class="en"><span class="idx">${i+1}</span>${p.en}</div><div class="cn hide">${p.cn}</div><button class="showcn" onclick="toggleCn(this)">看译文</button></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>写作范文 · ${WRITING_TITLE}</h2>
+    <p class="lead">${WRITING_LEAD}</p>
+    <div class="letter en">${ADVICE.replace(/\n/g,"<br>")}</div>
+    <h3>${WRITING_TABLE_TITLE}</h3>
+    <table><thead><tr>${WTABLE[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>
+    ${WTABLE.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>
+    <h3>考前必看 · 易错点清单</h3>
+    ${EASYMIST.map((m,i)=>`<div style="font-size:14px;padding:4px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+function toggleCn(btn){
+  const cn=btn.previousElementSibling;cn.classList.toggle("hide");
+  btn.textContent=cn.classList.contains("hide")?"看译文":"收起译文";
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderVocab();renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderVocab();renderPhrase();renderPattern();renderGrammar();renderText();renderQuiz();
+refreshBadge();refreshRing();
+</script>
+</body>
+</html>
