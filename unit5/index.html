@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>必修一 Unit 5 Languages Around the World · 专属学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Unit 5 · Languages Around the World<small>人教版《英语》必修 第一册（2019 新课标）· 高一上学期</small></h1>
+      <div class="tagline">核心词汇 → 重点短语 → 重点句型 → 语法要点 → 课文精读 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-vocab"></section>
+  <section class="section" id="s-phrase"></section>
+  <section class="section" id="s-pattern"></section>
+  <section class="section" id="s-grammar"></section>
+  <section class="section" id="s-text"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+
+<div id="toast"></div>
+<footer>内容依据人教版《英语》必修 第一册（2019 年版）Unit 5 Languages Around the World 整理 · 学习应用</footer>
+
+<script>
+/* ==================== DATA ==================== */
+const VOCAB = [{"w": "billion", "ph": "/ˈbɪljən/", "pos": "num.", "cn": "十亿", "fm": "billions of 数十亿的"}, {"w": "native", "ph": "/ˈneɪtɪv/", "pos": "adj./n.", "cn": "出生地的；本地的；本地人", "fm": "native language 母语；native speaker 母语者"}, {"w": "attitude", "ph": "/ˈætɪtjuːd/", "pos": "n.", "cn": "态度；看法", "fm": "attitude to/towards 对……的态度"}, {"w": "reference", "ph": "/ˈrefrəns/", "pos": "n.", "cn": "指称关系；参考", "fm": "refer v. 提到；参考"}, {"w": "refer to", "ph": "", "pos": "短语", "cn": "指的是；描述；提到；查阅", "fm": "refer to a dictionary 查词典"}, {"w": "system", "ph": "/ˈsɪstəm/", "pos": "n.", "cn": "体系；制度；系统", "fm": "writing system 文字体系"}, {"w": "despite", "ph": "/dɪˈspaɪt/", "pos": "prep.", "cn": "即使；尽管", "fm": "后接名词/代词，不接从句（用 although 接从句）"}, {"w": "ups and downs", "ph": "", "pos": "短语", "cn": "浮沉；兴衰；荣辱", "fm": "the ups and downs in its history 历史上的兴衰"}, {"w": "factor", "ph": "/ˈfæktə(r)/", "pos": "n.", "cn": "因素；要素", "fm": "one of the main factors 主要因素之一"}, {"w": "based", "ph": "/beɪst/", "pos": "adj.", "cn": "以（某事）为基础的；以……为重要部分的", "fm": "be based on 以……为基础"}, {"w": "base", "ph": "/beɪs/", "pos": "vt./n.", "cn": "以……为基础；底部；根据", "fm": "base A on B 把A建立在B之上"}, {"w": "date back (to …)", "ph": "", "pos": "短语", "cn": "追溯到", "fm": "date back several thousand years 追溯几千年"}, {"w": "bone", "ph": "/bəʊn/", "pos": "n.", "cn": "骨头；骨（质）", "fm": "animal bones 动物骨骼"}, {"w": "shell", "ph": "/ʃel/", "pos": "n.", "cn": "壳；壳状物", "fm": "animal bones and shells 动物骨骼和龟甲"}, {"w": "symbol", "ph": "/ˈsɪmbl/", "pos": "n.", "cn": "符号；象征", "fm": "symbolise v. 象征；longgu symbols 龙骨符号"}, {"w": "carve", "ph": "/kɑːv/", "pos": "vt./vi.", "cn": "雕刻", "fm": "carve symbols 刻符号；carving n. 雕刻"}, {"w": "dynasty", "ph": "/ˈdɪnəsti/", "pos": "n.", "cn": "王朝；朝代", "fm": "the Shang Dynasty 商朝"}, {"w": "variety", "ph": "/vəˈraɪəti/", "pos": "n.", "cn": "变体；异体；多样化", "fm": "various adj. 各种各样的；a variety of 多种多样的"}, {"w": "major", "ph": "/ˈmeɪdʒə(r)/", "pos": "adj./n./vi.", "cn": "主要的；主修课程；主修", "fm": "major in 主修；majority n. 大多数"}, {"w": "no matter where/who/what", "ph": "", "pos": "短语", "cn": "不论……；不管……", "fm": "no matter where Chinese people live 无论中国人住在哪里"}, {"w": "dialect", "ph": "/ˈdaɪəlekt/", "pos": "n.", "cn": "地方话；方言", "fm": "many varieties of dialects 多种方言"}, {"w": "means", "ph": "/miːnz/", "pos": "n.", "cn": "方式；方法；途径", "fm": "单复数同形；an important means 一种重要方式"}, {"w": "classic", "ph": "/ˈklæsɪk/", "pos": "adj./n.", "cn": "传统的；最优秀的；经典作品", "fm": "classic works 经典著作"}, {"w": "regard", "ph": "/rɪˈɡɑːd/", "pos": "n./vt.", "cn": "尊重；关注；把……视为", "fm": "regard … as … 把……视为……；the high regard 高度重视"}, {"w": "character", "ph": "/ˈkærəktə(r)/", "pos": "n.", "cn": "文字；符号；角色；品质；特点", "fm": "Chinese characters 汉字"}, {"w": "calligraphy", "ph": "/kəˈlɪɡrəfi/", "pos": "n.", "cn": "书法；书法艺术", "fm": "Chinese calligraphy 中国书法"}, {"w": "global", "ph": "/ˈɡləʊbl/", "pos": "adj.", "cn": "全球的；全世界的", "fm": "global affairs 全球事务；globe n. 地球"}, {"w": "affair", "ph": "/əˈfeə(r)/", "pos": "n.", "cn": "公共事务；事件；关系", "fm": "international affairs 国际事务"}, {"w": "appreciate", "ph": "/əˈpriːʃieɪt/", "pos": "vt./vi.", "cn": "欣赏；重视；感激；增值", "fm": "appreciation n. 欣赏；感激"}, {"w": "specific", "ph": "/spəˈsɪfɪk/", "pos": "adj.", "cn": "特定的；明确的；具体的", "fm": "specifically adv. 具体地；specific information 具体信息"}, {"w": "CE", "ph": "/ˌsiː ˈiː/", "pos": "abbr.", "cn": "公元（Common Era）", "fm": "与 BCE（公元前）相对"}, {"w": "struggle", "ph": "/ˈstrʌɡl/", "pos": "n./vi.", "cn": "斗争；奋斗；搏斗", "fm": "a struggle 一件难事；struggle to do 努力做"}, {"w": "tongue", "ph": "/tʌŋ/", "pos": "n.", "cn": "舌头；语言", "fm": "mother tongue 母语"}, {"w": "point of view", "ph": "", "pos": "短语", "cn": "观点；看法", "fm": "from a different point of view 从不同角度看"}, {"w": "semester", "ph": "/sɪˈmestə(r)/", "pos": "n.", "cn": "学期", "fm": "美语常用；英式常用 term"}, {"w": "petrol", "ph": "/ˈpetrəl/", "pos": "n.", "cn": "汽油（英式）", "fm": "美式用 gas"}, {"w": "subway", "ph": "/ˈsʌbweɪ/", "pos": "n.", "cn": "地铁（美式）", "fm": "英式用 underground / tube"}, {"w": "apartment", "ph": "/əˈpɑːtmənt/", "pos": "n.", "cn": "公寓套房（美式）", "fm": "英式用 flat"}, {"w": "pants", "ph": "/pænts/", "pos": "n.[pl.]", "cn": "裤子（美式）；内裤（英式）", "fm": "英美含义差异大，注意语境"}, {"w": "beg", "ph": "/beɡ/", "pos": "vt.", "cn": "恳求；祈求；哀求", "fm": "I beg your pardon. 请再说一遍／请原谅。"}, {"w": "equal", "ph": "/ˈiːkwəl/", "pos": "n./adj.", "cn": "同等的人（物）；相同的", "fm": "be equal to 等于；equality n. 平等"}, {"w": "gap", "ph": "/ɡæp/", "pos": "n.", "cn": "间隔；开口；差距", "fm": "bridge the gap 弥合差距"}, {"w": "demand", "ph": "/dɪˈmɑːnd/", "pos": "n./vt./vi.", "cn": "要求；需求；强烈要求；查问", "fm": "demand to do 要求做"}, {"w": "vocabulary", "ph": "/vəˈkæbjələri/", "pos": "n.", "cn": "词汇", "fm": "a large vocabulary 词汇量大"}, {"w": "description", "ph": "/dɪˈskrɪpʃn/", "pos": "n.", "cn": "描写（文字）；形容", "fm": "describe v. 描述"}, {"w": "relate", "ph": "/rɪˈleɪt/", "pos": "vt.", "cn": "联系；讲述", "fm": "relate to 与……相关；relation n. 关系"}, {"w": "Korean", "ph": "/kəˈriːən/", "pos": "n./adj.", "cn": "朝鲜（或韩国）语；朝鲜（或韩国）人（的）", "fm": "专有名词"}, {"w": "Arabic", "ph": "/ˈærəbɪk/", "pos": "n./adj.", "cn": "阿拉伯语；阿拉伯语的", "fm": "专有名词"}];
+const PHRASES = [{"en": "refer to", "cn": "指的是；描述；提到；查阅", "note": "refer to a dictionary 查词典；to 是介词"}, {"en": "date back (to …)", "cn": "追溯到", "note": "无被动语态：It dates back to the Han Dynasty."}, {"en": "ups and downs", "cn": "浮沉；兴衰；荣辱", "note": "the ups and downs in its history 历史上的兴衰"}, {"en": "be based on", "cn": "以……为基础", "note": "a picture-based language 以图画为基础的文字"}, {"en": "lead to", "cn": "导致；通向", "note": "leading to many varieties of dialects 导致多种方言"}, {"en": "no matter where/who/what", "cn": "不论……；不管……", "note": "引导让步状语从句"}, {"en": "point of view", "cn": "观点；看法", "note": "from a different point of view 从不同的角度"}, {"en": "regard … as …", "cn": "把……视为……", "note": "be regarded as 被认为是"}, {"en": "be of great importance", "cn": "非常重要", "note": "= be very important；of + 抽象名词 = 形容词"}, {"en": "an increasing number of", "cn": "越来越多的", "note": "后接可数名词复数"}, {"en": "relate to", "cn": "与……相关；涉及；谈到", "note": "relate vt. 联系；讲述"}, {"en": "have trouble with", "cn": "在……方面有困难", "note": "I'm having a lot of trouble with my listening."}, {"en": "used to do", "cn": "过去常常做", "note": "I used to get high marks in English."}, {"en": "get used to doing", "cn": "习惯于做", "note": "to 是介词，后接动名词"}, {"en": "bridge the gap", "cn": "弥合差距", "note": "a few words to bridge the gap between us"}, {"en": "depend on", "cn": "取决于；依靠", "note": "it all depends on who you're talking to"}, {"en": "be known for", "cn": "因……而著名", "note": "be known as 作为……而著名（区分）"}, {"en": "play a role in", "cn": "在……中起作用", "note": "China plays a greater role in global affairs"}];
+const PATTERNS = [{"en": "China is widely known for its ancient civilisation which has continued all the way through into modern times, despite the many ups and downs in its history.", "cn": "中国以其古老文明闻名于世，这一文明历经历史上的兴衰，一直延续到现代。", "pt": "which 引导定语从句；despite 后接名词短语"}, {"en": "There are many reasons why this has been possible, but one of the main factors has been the Chinese writing system.", "cn": "之所以可能，有很多原因，但其中一个主要因素是中国的文字体系。", "pt": "why 引导定语从句，先行词为 reasons"}, {"en": "It dates back several thousand years to the use of longgu—animal bones and shells on which symbols were carried by ancient Chinese people.", "cn": "它可以追溯到几千年前对龙骨的使用——中国古代人在动物骨骼和龟甲上刻下符号。", "pt": "date back to 追溯到；on which 介词+关系代词"}, {"en": "Over the years, the system developed into different forms, as it was a time when people were divided geographically, leading to many varieties of dialects and characters.", "cn": "多年来，这一体系发展成不同形式，因为那是一个人们在地理上分隔的时期，导致了许多种类的方言和文字。", "pt": "when 引导定语从句；现在分词短语作结果状语"}, {"en": "Emperor Qinshihuang united the seven major states into one unified country where the Chinese writing system began to develop in one direction.", "cn": "秦始皇统一七国，建立了一个统一的国家，中国文字体系开始朝着一个方向发展。", "pt": "where 引导定语从句，先行词为 country"}, {"en": "Even today, no matter where Chinese people live or what dialect they speak, they can all still communicate in writing.", "cn": "即使在今天，无论中国人住在哪里、说什么方言，他们都能通过文字交流。", "pt": "no matter where/what 引导让步状语从句"}, {"en": "Written Chinese has also become an important means by which China's present is connected with its past.", "cn": "书面汉语也成为连接中国现在与过去的重要手段。", "pt": "by which 介词+关系代词；be connected with 与……相连"}, {"en": "The high regard for the Chinese writing system can be seen in the development of Chinese characters as an art form, known as Chinese calligraphy, which has become an important part of Chinese culture.", "cn": "对中国文字体系的高度重视，体现在汉字作为一种艺术形式的发展上，即中国书法，它已成为中国文化的重要组成部分。", "pt": "过去分词短语作定语；which 引导非限制性定语从句"}, {"en": "As China plays a greater role in global affairs, an increasing number of international students are beginning to appreciate China's culture and history through this amazing language.", "cn": "随着中国在全球事务中发挥更大作用，越来越多的国际学生开始通过这门奇妙的语言欣赏中国的文化和历史。", "pt": "as 引导时间状语从句；an increasing number of 越来越多的"}, {"en": "I used to get high marks in English, but now I'm having a lot of trouble with my listening.", "cn": "我过去英语成绩很好，但现在听力遇到了很大困难。", "pt": "used to do 过去常常；have trouble with 在……方面有困难"}];
+const GRAMMAR = [{"t": "一、关系副词 when / where / why", "d": "当先行词是<b>时间、地点、原因</b>名词，且关系词在从句中作<b>状语</b>时，分别用 when / where / why。判断关键：从句是否缺主语或宾语。", "ex": [["when（时间）", "It was a time <b>when</b> people were divided geographically."], ["where（地点）", "a unified country <b>where</b> the writing system began to develop in one direction"], ["why（原因）", "There are many reasons <b>why</b> people learn a foreign language."], ["判断方法", "从句主谓宾齐全 → 用关系副词；缺主语/宾语 → 用关系代词"]], "tip": "先行词是 time / place / reason 并不一定用关系副词；若从句缺宾语，仍用 that / which。"}, {"t": "二、介词 + which 引导定语从句", "d": "当关系代词在从句中作介词宾语时，介词可前置，构成 <b>介词 + which</b>，常可与关系副词互换。", "ex": [["on which = where", "animal bones and shells <b>on which</b> symbols were carried"], ["in which = where", "a country <b>in which</b> the writing system developed"], ["by which", "an important means <b>by which</b> present is connected with past"], ["for which = why", "the reason <b>for which</b> he was late"]], "tip": "介词选择依据：看从句中动词或形容词与介词的固定搭配（carve on / connect by / live in）。"}, {"t": "三、关系副词与关系代词的选择步骤", "d": "三步判断法：<b>①找先行词 → ②看从句缺什么成分 → ③定关系词</b>。", "ex": [["第一步", "先行词表时间/地点/原因 → 可能是关系副词"], ["第二步", "从句缺主语或宾语 → 用 that / which / who"], ["第三步", "从句不缺主宾，缺状语 → 用 when / where / why 或 介词+which"], ["实例", "the day <b>when</b> I left / the day <b>that</b> I remember（remember 缺宾语，用 that）"]], "tip": "介词 + which 只能指物；指人时用介词 + whom，不能用 that 或 who。"}];
+const TEXTP = [{"en": "China is widely known for its ancient civilisation which has continued all the way through into modern times, despite the many ups and downs in its history. There are many reasons why this has been possible, but one of the main factors has been the Chinese writing system.", "cn": "中国以其古老文明闻名于世，尽管历史上历经兴衰，这一文明仍一直延续到现代。之所以能如此，原因有很多，但其中一个主要因素是中国的文字体系。"}, {"en": "At the beginning, written Chinese was a picture-based language. It dates back several thousand years to the use of longgu—animal bones and shells on which symbols were carried by ancient Chinese people. Some of the ancient symbols can still be seen in today's hanzi.", "cn": "起初，书面汉语是一种以图画为基础的语言。它可以追溯到几千年前对龙骨的使用——中国古代人在动物骨骼和龟甲上刻下符号。其中一些古老符号在今天的汉字中仍能看到。"}, {"en": "By the Shang Dynasty (around 1600–1046 BCE), these symbols had become a well-developed writing system. Over the years, the system developed into different forms, as it was a time when people were divided geographically, leading to many varieties of dialects and characters.", "cn": "到商朝（约公元前1600—1046年），这些符号已发展成一套成熟的文字体系。多年来，这一体系发展出不同形式，因为那是一个人们在地理上相互分隔的时期，从而产生了多种方言和文字。"}, {"en": "Emperor Qinshihuang united the seven major states into one unified country where the Chinese writing system began to develop in one direction. That writing system was of great importance in uniting the Chinese people and culture.", "cn": "秦始皇将七国统一为一个国家，中国的文字体系由此开始朝着一个方向发展。这一文字体系在统一中国人民和文化方面具有极其重要的意义。"}, {"en": "Even today, no matter where Chinese people live or what dialect they speak, they can all still communicate in writing. Written Chinese has also become an important means by which China's present is connected with its past.", "cn": "即使在今天，无论中国人住在哪里、说什么方言，他们都能通过文字交流。书面汉语也成为连接中国现在与过去的重要手段。"}, {"en": "People in modern times can read the classic works which were written by Chinese in ancient times. The high regard for the Chinese writing system can be seen in the development of Chinese characters as an art form, known as Chinese calligraphy, which has become an important part of Chinese culture.", "cn": "现代人能够阅读古人写的经典著作。对中国文字体系的高度重视，体现在汉字作为一种艺术形式的发展上，即中国书法，它已成为中国文化的重要组成部分。"}, {"en": "Today, the Chinese writing system is still an important part of Chinese culture. As China plays a greater role in global affairs, an increasing number of international students are beginning to appreciate China's culture and history through this amazing language.", "cn": "今天，中国文字体系仍是中国文化的重要组成部分。随着中国在全球事务中发挥更大作用，越来越多的国际学生开始通过这门奇妙的语言欣赏中国的文化和历史。"}, {"en": "I've been studying English since primary school. I used to get high marks in English, but now I'm having a lot of trouble with my listening. When I listen to native English speakers talking in a video, I can catch only a few words. I can never quite get the main idea.", "cn": "我从小学就开始学英语。我过去英语成绩很好，但现在听力遇到了很大困难。当我听视频里的英语母语者讲话时，只能听懂几个词，始终抓不住大意。"}];
+const ADVICE = "A Blog on English Study — Problems & Advice\n\nWang Le: Hey, everybody, what are your biggest problems with learning English?\n\nLiu Wen: Hi! I've been studying English since primary school. I used to get high marks in English, but now I'm having a lot of trouble with my listening. When I listen to native English speakers talking in a video, I can catch only a few words. I can never quite get the main idea. Any advice?\n\nJia Xin: Listening to English radio programmes helps me get used to how fast native speakers talk. I also repeat what I hear to help myself to experience the feeling of the language. Sometimes I even record my voice so I can listen to myself and compare my pronunciation with the radio host's!\n\nLi Rui: Yeah, that's really hard! I think it all depends on who you're talking to. If I'm talking to a close friend, I can use short requests, like \"Open the window\". But if I'm talking to someone who isn't very close to me, I must make my request longer—and I must make it a question, not a demand, e.g., \"Could you open the window, please?\" If I'm talking to someone senior to me, then I should say, \"Would you mind opening the window, please?\"\n\nUseful expressions:\nProblem — I don't know how to … / My biggest problem is … / I have trouble with …\nAdvice — You might try … / My advice is … / This worked for me.";
+const EASYMIST = ["date back to 追溯到，无被动语态、无进行时：It dates back to the Han Dynasty.", "used to do 过去常常做；be used to doing 习惯于做；be used to do 被用来做，三者不同", "despite 是介词，后接名词/代词；although 是连词，后接从句，不能混用", "refer to 的 to 是介词：refer to a dictionary；过去式 referred 双写 r", "means（方式）单复数同形：an important means / many means", "be based on 以……为基础：a picture-based language 以图画为基础的语言", "a number of（许多，谓语复数）vs the number of（……的数量，谓语单数）", "介词+which 指物、介词+whom 指人，不能用 that / who", "先行词是 time/place/reason 时，若从句缺主宾仍用 that/which，不一律用 when/where/why", "英美词汇差异：petrol/gas、flat/apartment、semester/term、underground/subway"];
+const QUIZ = [{"id": 1, "mod": "核心词汇", "type": "choice", "q": "“attitude”的意思是？", "opts": ["态度；看法", "高度", "纬度", "aptitude 天赋"], "ans": "态度；看法"}, {"id": 2, "mod": "核心词汇", "type": "choice", "q": "“calligraphy”的意思是？", "opts": ["书法；书法艺术", "几何学", "摄影术", "考古学"], "ans": "书法；书法艺术"}, {"id": 3, "mod": "核心词汇", "type": "fill", "q": "appreciate（欣赏）的名词形式是？（只填单词）", "ans": "appreciation", "accept": ["appreciation"]}, {"id": 4, "mod": "核心词汇", "type": "fill", "q": "describe（描述）的名词形式是？（只填单词）", "ans": "description", "accept": ["description"]}, {"id": 5, "mod": "核心词汇", "type": "choice", "q": "“despite”的意思是？", "opts": ["即使；尽管", "虽然（接从句）", "除了", "这是因为"], "ans": "即使；尽管"}, {"id": 6, "mod": "核心词汇", "type": "fill", "q": "major（主要的）的名词“大多数”形式是？（只填单词）", "ans": "majority", "accept": ["majority"]}, {"id": 7, "mod": "核心词汇", "type": "choice", "q": "“symbol”的意思是？", "opts": ["符号；象征", "系统", "制度", "系统符号"], "ans": "符号；象征"}, {"id": 8, "mod": "核心词汇", "type": "choice", "q": "“a variety of”的意思是？", "opts": ["多种多样的", "各种各样的……之一", "与……不同", "因为"], "ans": "多种多样的"}, {"id": 9, "mod": "重点短语", "type": "choice", "q": "“追溯到”对应的短语是？", "opts": ["date back to", "date from to", "look back to", "trace back"], "ans": "date back to"}, {"id": 10, "mod": "重点短语", "type": "choice", "q": "“指的是；提到；查阅”对应的短语是？", "opts": ["refer to", "refer in", "point to", "lead to"], "ans": "refer to"}, {"id": 11, "mod": "重点短语", "type": "choice", "q": "“浮沉；兴衰；荣辱”对应的短语是？", "opts": ["ups and downs", "up and down", "highs and lows", "comings and goings"], "ans": "ups and downs"}, {"id": 12, "mod": "重点短语", "type": "choice", "q": "used to do 的意思是？", "opts": ["过去常常做", "习惯于做", "被用来做", "想要做"], "ans": "过去常常做"}, {"id": 13, "mod": "重点短语", "type": "choice", "q": "“把……视为……”对应的短语是？", "opts": ["regard … as …", "regard … to …", "consider … as …", "look … as …"], "ans": "regard … as …"}, {"id": 14, "mod": "重点句型", "type": "choice", "q": "It dates back several thousand years ___ the use of longgu.", "opts": ["to", "from", "at", "for"], "ans": "to"}, {"id": 15, "mod": "重点句型", "type": "choice", "q": "There are many reasons ___ this has been possible.", "opts": ["why", "which", "that", "what"], "ans": "why"}, {"id": 16, "mod": "重点句型", "type": "choice", "q": "Written Chinese has become an important means ___ which China's present is connected with its past.", "opts": ["by", "in", "on", "at"], "ans": "by"}, {"id": 17, "mod": "重点句型", "type": "fill", "q": "___ today, no matter where Chinese people live, they can communicate in writing. 填一个副词（只填一个词，首字母大写）", "ans": "Even", "accept": ["even", "Even"]}, {"id": 18, "mod": "语法要点", "type": "choice", "q": "先行词是地点名词，且关系词在从句中作地点状语时，用？", "opts": ["where", "when", "why", "which"], "ans": "where"}, {"id": 19, "mod": "语法要点", "type": "choice", "q": "“the day ___ I will never forget” 中应填？", "opts": ["that", "when", "where", "why"], "ans": "that"}, {"id": 20, "mod": "语法要点", "type": "choice", "q": "介词 + 关系代词指人时，应使用？", "opts": ["whom", "which", "that", "who"], "ans": "whom"}, {"id": 21, "mod": "语法要点", "type": "judge", "q": "先行词是 time，定语从句一定要用 when 引导。", "ans": "错", "opts": ["对", "错"]}, {"id": 22, "mod": "语法要点", "type": "choice", "q": "“animal bones and shells on which symbols were carried” 中 on which 相当于？", "opts": ["where", "when", "why", "that"], "ans": "where"}, {"id": 23, "mod": "课文理解", "type": "choice", "q": "汉字体系可以追溯到什么？", "opts": ["商朝的青铜器", "龙骨（动物骨骼和龟甲）上的符号", "秦始皇的诏书", "造纸术的发明"], "ans": "龙骨（动物骨骼和龟甲）上的符号"}, {"id": 24, "mod": "课文理解", "type": "choice", "q": "谁统一了七国并使文字朝一个方向发展？", "opts": ["汉武帝", "秦始皇", "唐太宗", "孔子"], "ans": "秦始皇"}, {"id": 25, "mod": "课文理解", "type": "choice", "q": "文中提到的“中国书法”被称为什么？", "opts": ["一种艺术形式", "一种方言", "一种文字体系", "一本经典著作"], "ans": "一种艺术形式"}, {"id": 26, "mod": "课文理解", "type": "choice", "q": "刘文（Liu Wen）在英语学习上的主要困难是？", "opts": ["语法", "听力", "写作", "词汇量"], "ans": "听力"}, {"id": 27, "mod": "易错辨析", "type": "judge", "q": "date back to 有被动语态。", "ans": "错", "opts": ["对", "错"]}, {"id": 28, "mod": "易错辨析", "type": "judge", "q": "despite 后面可以直接接从句。", "ans": "错", "opts": ["对", "错"]}, {"id": 29, "mod": "易错辨析", "type": "judge", "q": "means 表示“方式”时单复数同形。", "ans": "对", "opts": ["对", "错"]}, {"id": 30, "mod": "易错辨析", "type": "judge", "q": "be used to doing 表示“习惯于做某事”。", "ans": "对", "opts": ["对", "错"]}];
+const OVERVIEW_LEAD = "Unit 5 Languages Around the World（世界语言）——围绕“语言”展开：读汉字演变与英语学习难题、听外语学习、写语言学习博客、了解《牛津英语词典》历史。";
+const QUOTE = "One language sets you in a corridor for life. Two languages open every door along the way.";
+const QUOTE_BY = "Frank Smith";
+const QUOTE_CN = "一种语言为你的人生铺就一条走廊，两种语言则沿途为你打开每一扇门。——弗兰克·史密斯";
+const GOALS = ["阅读汉字的发展与学生学习英语的困难（The Chinese Writing System / Learning English）", "听关于学习外语的演讲，谈论学习外语的原因", "写一篇关于语言学习的博客（write a blog）", "了解《牛津英语词典》的历史（the Oxford English Dictionary）"];
+const TEXT_TITLE = "THE CHINESE WRITING SYSTEM · LEARNING ENGLISH";
+const TEXT_LEAD = "《中国文字体系：连接过去与现在》讲述汉字演变；《学习英语》为论坛帖子，谈英语学习困难与建议。点击“看译文”展开逐段中文对照。";
+const WRITING_TITLE = "Write a Blog About English Study";
+const WRITING_LEAD = "写语言学习博客：清晰描述问题，给出一两条建议。注意用正确的代词指代，语气友好。";
+const WRITING_TABLE_TITLE = "博客写作问题与建议模板";
+const WTABLE = [["部分", "写作要点", "常用表达"], ["提出问题", "清楚描述自己的困难", "I have trouble with … / My biggest problem is …"], ["给建议", "给出具体可行的办法", "You might try … / My advice is …"], ["举例说明", "用具体情境说明", "This worked for me. / I also …"], ["语言点", "礼貌请求的层级", "Open the window. → Could you …? → Would you mind …?"], ["检查", "句子是否围绕主旨、语法拼写是否正确", "Does each sentence relate to the main idea?"]];
+const WORDFAM = [["refer 提到；参考", "reference n. 参考；指称", "refer to 指的是；查阅"], ["base 以……为基础", "based adj. 以……为基础的；basis n. 基础", "be based on 以……为基础"], ["variety 多样化", "various adj. 各种各样的；vary v. 变化", "a variety of 多种多样的"], ["major 主要的；主修", "majority n. 大多数", "major in 主修"], ["appreciate 欣赏", "appreciation n. 欣赏；感激", "appreciate China's culture 欣赏中国文化"], ["specific 具体的", "specifically adv. 具体地", "specific information 具体信息"], ["equal 相等的", "equality n. 平等；equally adv. 相等地", "we're equals 我们是平等的"], ["describe 描述", "description n. 描写；descriptive adj. 描述的", "a clear description 清晰的描述"], ["relate 联系", "relation n. 关系；relevant adj. 相关的", "relate to 与……相关"], ["civil 公民的", "civilisation n. 文明；civilised adj. 文明的", "ancient civilisation 古代文明"]];
+const PHRASE_TIP = "高频陷阱：<span class='hl'>date back to</span> 无被动、无进行时；<span class='hl'>used to do</span>（过去常常）≠ <span class='hl'>be used to doing</span>（习惯于）；refer to 的 to 是介词。";
+const GRAMMAR_LEAD = "本单元继续学习<b>限制性定语从句</b>，重点是用 <b>when / where / why 关系副词</b>以及 <b>介词 + which</b> 引导定语从句，修饰时间、地点、原因等名词。";
+/* ==================== STATE ==================== */
+const KEY="g1u5_app_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"单元概览"},{id:"vocab",name:"核心词汇"},{id:"phrase",name:"重点短语"},
+  {id:"pattern",name:"重点句型"},{id:"grammar",name:"语法要点"},{id:"text",name:"课文精读"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,VOCAB.length)*0.3)/(total*0.7+VOCAB.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>本单元学什么</h2>
+    <p class="lead">${OVERVIEW_LEAD}</p>
+    <div class="quote">“${QUOTE}” — ${QUOTE_BY}<br>${QUOTE_CN}</div>
+    <h3>学习目标（In this unit, you will…）</h3>
+    <div class="grid2">
+      ${GOALS.map((g,i)=>`<div class="goal"><div class="n">GOAL 0${i+1}</div><p>${g}</p></div>`).join("")}
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>使用说明</h2>
+    <p class="lead">按左侧顺序学，最后做练习闯关。做错的题会自动进入“错题本”，重做正确后即可移出。进度自动保存在本机。</p>
+    <p class="muted">词汇卡片点击可翻面看释义；课文段落点击“看译文”可展开中文对照；“打印/导出”可生成纸质版。</p>
+  </div>`;
+}
+function renderVocab(){
+  const cards=VOCAB.map((v,i)=>`
+    <div class="vcard ${state.flipped[i]?'flip':''}" onclick="flipCard(${i})">
+      <div class="vinner">
+        <div class="vface vfront"><div class="w en">${v.w}</div><div class="ph en">${v.ph||'&nbsp;'}</div><div class="hint">点击翻面看释义 ↻</div></div>
+        <div class="vface vback"><div class="pos">${v.pos}</div><div class="cn">${v.cn}</div><div class="fm">${v.fm||'&nbsp;'}</div></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("s-vocab").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>核心词汇（${VOCAB.length} 个）</h2>
+    <p class="lead">点击卡片翻面记忆：正面单词 + 音标，背面词性 + 释义 + 词族搭配。内容严格来自教材词汇表与单元注释。</p>
+    <div class="vgrid">${cards}</div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>高频词族（构词记忆）</h2>
+    <table><thead><tr><th>动词 / 基础词</th><th>派生词</th><th>核心搭配</th></tr></thead><tbody>
+      ${WORDFAM.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+    </tbody></table>
+  </div>`;
+}
+function flipCard(i){
+  state.flipped[i]=!state.flipped[i];save();
+  const el=document.querySelectorAll(".vcard")[i];if(el)el.classList.toggle("flip",state.flipped[i]);
+}
+function renderPhrase(){
+  document.getElementById("s-phrase").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点短语（${PHRASES.length} 个）</h2>
+    <p class="lead">短语是完形、语法填空和写作的高频考点，注意介词搭配。</p>
+    <table><thead><tr><th style="width:32%">短语</th><th style="width:26%">释义</th><th>搭配要点 / 教材例句</th></tr></thead><tbody>
+    ${PHRASES.map(p=>`<tr><td class="en"><b>${p.en}</b></td><td>${p.cn}</td><td class="muted">${p.note}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">${PHRASE_TIP}</div>
+  </div>`;
+}
+function renderPattern(){
+  document.getElementById("s-pattern").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点句型（${PATTERNS.length} 句）</h2>
+    <p class="lead">全部选自教材课文与单元注释，建议背诵加粗句型，写作可直接迁移。</p>
+    ${PATTERNS.map(p=>`<div class="pattern"><div class="sen en">${p.en}</div><div class="cn">${p.cn}</div><div class="pt">${p.pt}</div></div>`).join("")}
+  </div>`;
+}
+function renderGrammar(){
+  document.getElementById("s-grammar").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>语法要点</h2>
+    <p class="lead">${GRAMMAR_LEAD}</p>
+    ${GRAMMAR.map(g=>`
+      <div class="gram"><div class="t">${g.t}</div><div class="d">${g.d}</div>
+      <table><thead><tr><th style="width:22%">类型</th><th style="width:33%">说明</th><th>例子</th></tr></thead><tbody>
+      ${g.ex.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td class="en">${e[2]}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="tipbar">${g.tip}</div></div>`).join("")}
+  </div>`;
+}
+function renderText(){
+  document.getElementById("s-text").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>课文精读 · ${TEXT_TITLE}</h2>
+    <p class="lead">${TEXT_LEAD}</p>
+    ${TEXTP.map((p,i)=>`<div class="para"><div class="en"><span class="idx">${i+1}</span>${p.en}</div><div class="cn hide">${p.cn}</div><button class="showcn" onclick="toggleCn(this)">看译文</button></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>写作范文 · ${WRITING_TITLE}</h2>
+    <p class="lead">${WRITING_LEAD}</p>
+    <div class="letter en">${ADVICE.replace(/\n/g,"<br>")}</div>
+    <h3>${WRITING_TABLE_TITLE}</h3>
+    <table><thead><tr>${WTABLE[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>
+    ${WTABLE.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>
+    <h3>考前必看 · 易错点清单</h3>
+    ${EASYMIST.map((m,i)=>`<div style="font-size:14px;padding:4px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+function toggleCn(btn){
+  const cn=btn.previousElementSibling;cn.classList.toggle("hide");
+  btn.textContent=cn.classList.contains("hide")?"看译文":"收起译文";
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderVocab();renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderVocab();renderPhrase();renderPattern();renderGrammar();renderText();renderQuiz();
+refreshBadge();refreshRing();
+</script>
+</body>
+</html>
